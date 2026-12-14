@@ -243,84 +243,132 @@
   "moon": {
    "mode": "box",
    "perf": {
-    "party": {
-     "file": "moon_party.webp",
-     "x": 1626,
-     "y": 36,
-     "w": 84,
-     "h": 121,
-     "frames": 98,
-     "cols": 48,
-     "fw": 84,
-     "fh": 121,
+    "blink": {
+     "file": "moon_blink.webp",
+     "x": 1596,
+     "y": 24,
+     "w": 132,
+     "h": 131,
+     "frames": 60,
+     "cols": 31,
+     "fw": 132,
+     "fh": 131,
      "fps": 24,
      "source": [
-      10,
-      107
+      9,
+      68
      ]
     },
-    "ambient": {
-     "file": "moon_ambient.webp",
-     "x": 1587,
-     "y": 9,
-     "w": 166,
-     "h": 159,
-     "frames": 63,
-     "cols": 24,
-     "fw": 166,
-     "fh": 159,
-     "fps": 24,
-     "source": [
-      37,
-      99
-     ]
-    },
-    "react": {
-     "file": "moon_react.webp",
-     "x": 1588,
-     "y": 8,
-     "w": 166,
-     "h": 169,
-     "frames": 83,
-     "cols": 24,
-     "fw": 166,
-     "fh": 169,
-     "fps": 24,
-     "source": [
-      31,
-      113
-     ]
-    },
-    "rude": {
-     "file": "moon_rude.webp",
-     "x": 1581,
-     "y": 8,
-     "w": 177,
-     "h": 168,
-     "frames": 94,
-     "cols": 23,
-     "fw": 177,
-     "fh": 168,
+    "look": {
+     "file": "moon_look.webp",
+     "x": 1596,
+     "y": 24,
+     "w": 132,
+     "h": 131,
+     "frames": 59,
+     "cols": 31,
+     "fw": 132,
+     "fh": 131,
      "fps": 24,
      "source": [
       14,
-      107
+      72
      ]
     },
-    "panic": {
-     "file": "moon_panic.webp",
-     "x": 1577,
-     "y": 0,
-     "w": 343,
-     "h": 227,
-     "frames": 100,
-     "cols": 11,
-     "fw": 343,
-     "fh": 227,
+    "wink": {
+     "file": "moon_wink.webp",
+     "x": 1596,
+     "y": 24,
+     "w": 132,
+     "h": 131,
+     "frames": 91,
+     "cols": 31,
+     "fw": 132,
+     "fh": 131,
      "fps": 24,
      "source": [
-      8,
-      107
+      13,
+      103
+     ]
+    },
+    "hangover": {
+     "file": "moon_hangover.webp",
+     "x": 1596,
+     "y": 24,
+     "w": 132,
+     "h": 131,
+     "frames": 89,
+     "cols": 31,
+     "fw": 132,
+     "fh": 131,
+     "fps": 24,
+     "source": [
+      13,
+      102
+     ]
+    },
+    "bug": {
+     "file": "moon_bug.webp",
+     "x": 1596,
+     "y": 24,
+     "w": 132,
+     "h": 131,
+     "frames": 44,
+     "cols": 31,
+     "fw": 132,
+     "fh": 131,
+     "fps": 24,
+     "source": [
+      6,
+      49
+     ]
+    },
+    "doze": {
+     "file": "moon_doze.webp",
+     "x": 1596,
+     "y": 24,
+     "w": 132,
+     "h": 131,
+     "frames": 94,
+     "cols": 31,
+     "fw": 132,
+     "fh": 131,
+     "fps": 24,
+     "source": [
+      11,
+      104
+     ]
+    },
+    "slot": {
+     "file": "moon_slot.webp",
+     "x": 1596,
+     "y": 24,
+     "w": 132,
+     "h": 131,
+     "frames": 96,
+     "cols": 31,
+     "fw": 132,
+     "fh": 131,
+     "fps": 24,
+     "source": [
+      11,
+      106
+     ]
+    },
+    "judge": {
+     "file": "moon_judge.webp",
+     "x": 1596,
+     "y": 24,
+     "w": 132,
+     "h": 131,
+     "frames": 98,
+     "cols": 31,
+     "fw": 132,
+     "fh": 131,
+     "fps": 24,
+     "source": [
+      9,
+      106
      ]
     }
    }

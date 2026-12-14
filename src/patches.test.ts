@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { Zone, Patches, CUES, AMBIENT, GAGS, GAG_EVERY, DANGER_REPEAT, WAIT_MAX, type Perf, type PatchData } from './patches';
+import { Zone, Patches, CUES, AMBIENT, GAGS, GAG_EVERY, DANGER_REPEAT, WAIT_MAX, MOON, type Perf, type PatchData } from './patches';
 import realData from '../public/assets/patches/patches.json';
 
 const perf = (frames: number): Perf => ({ file: 'x.webp', x: 0, y: 0, w: 10, h: 10, frames, cols: 4, fw: 10, fh: 10, fps: 24 });
 const run = (z: Zone, secs: number, dt = 1 / 60) => { for (let t = 0; t < secs; t += dt) z.update(dt); };
 
-Patches.disabled.clear(); // the game switches the moon zone off; these tests use a zone named moon
+Patches.disabled.clear(); // (0.9g: nothing is switched off any more; kept so a future switch-off does not break these tests)
 describe('patch zone state machine', () => {
   it('is idle (plate visible) until cued, plays one performance to its end, then idles', () => {
     const z = new Zone('mailbox', { react: perf(24) });
@@ -45,12 +45,12 @@ describe('patch zone state machine', () => {
   it('multiplier cues: x2 pulses the tube (take E), x3 and up floods it (take B); a reset blows the drips bubble (take C)', () => {
     expect(CUES.mult2).toEqual([{ zone: 'tube', take: 'party' }]); expect(CUES.mult3).toEqual([{ zone: 'tube', take: 'react' }]); expect(CUES.multiplierReset).toEqual([{ zone: 'tube', take: 'rude' }]);
   });
-  it('Frenzy start plays flood + moon shock + transformer sparks, then the party takes follow once', () => {
+  it('Frenzy start plays flood + moon slot machine + transformer sparks, then the party takes follow once (not on the moon)', () => {
     const z = (...t: string[]) => ({ mode: 'box' as const, perf: Object.fromEntries(t.map((k) => [k, perf(24)])) });
-    const p = new Patches({ fps: 24, order: ['tube', 'moon', 'transformer', 'mailbox'], zones: { tube: z('react', 'party'), moon: z('react', 'party'), transformer: z('mischief'), mailbox: z('party') } });
+    const p = new Patches({ fps: 24, order: ['tube', 'moon', 'transformer', 'mailbox'], zones: { tube: z('react', 'party'), moon: z('slot', 'party'), transformer: z('mischief'), mailbox: z('party') } });
     p.cue('frenzyOn');
-    expect(p.zones.tube.playing!.take).toBe('react'); expect(p.zones.moon.playing!.take).toBe('react'); expect(p.zones.transformer.playing!.take).toBe('mischief'); expect(p.zones.mailbox.playing!.take).toBe('party');
-    for (let t = 0; t < 1.2; t += 1 / 60) p.update(1 / 60); expect(p.zones.tube.playing!.take).toBe('party'); expect(p.zones.moon.playing!.take).toBe('party');
+    expect(p.zones.tube.playing!.take).toBe('react'); expect(p.zones.moon.playing!.take).toBe('slot'); expect(p.zones.transformer.playing!.take).toBe('mischief'); expect(p.zones.mailbox.playing!.take).toBe('party');
+    for (let t = 0; t < 1.2; t += 1 / 60) p.update(1 / 60); expect(p.zones.tube.playing!.take).toBe('party'); expect(p.zones.moon.playing).toBeNull();
     for (let t = 0; t < 1.2; t += 1 / 60) p.update(1 / 60); expect(p.zones.tube.playing).toBeNull();
   });
   it('two performances for one zone and cue: one is picked at random, never both', () => {
@@ -189,7 +189,43 @@ describe('patch zone state machine', () => {
     expect(hose).toBeGreaterThan(2); expect(bad).toBe(0);
   });
   it('the onStart hook reports every performance start', () => {
-    const p = new Patches({ fps: 24, order: ['moon'], zones: { moon: { mode: 'box', perf: { react: perf(24) } } } }); const seen: string[] = [];
-    p.onStart = (z, t) => seen.push(`${z}_${t}`); p.cue('frenzyOn'); expect(seen).toEqual(['moon_react']);
+    const p = new Patches({ fps: 24, order: ['moon'], zones: { moon: { mode: 'box', perf: { slot: perf(24) } } } }); const seen: string[] = [];
+    p.onStart = (z, t) => seen.push(`${z}_${t}`); p.cue('frenzyOn'); expect(seen).toEqual(['moon_slot']);
+  });
+});
+
+describe('0.9g eyeball moon', () => {
+  const all = [...MOON.idle, ...MOON.gags, 'judge'];
+  const mk = (r: () => number = Math.random, takes = all) => new Patches({ fps: 24, order: ['moon'], zones: { moon: { mode: 'box', perf: Object.fromEntries(takes.map((t) => [t, perf(24)])) } } }, r);
+  it('the moon is switched on and is no panic / party zone', () => {
+    expect(Patches.disabled.has('moon')).toBe(false);
+    expect(CUES.stageClear.filter((e) => e.zone === 'moon')).toEqual([{ zone: 'moon', take: 'wink' }]);
+    expect(CUES.frenzyOff.some((e) => e.zone === 'moon')).toBe(false);
+  });
+  it('idles: blink / look every 5-12 s after the last one ended, never twice in a row; a gag every 25-50 s in place of an idle, never twice in a row', () => {
+    for (let trial = 0; trial < 10; trial++) {
+      const p = mk(); const log: [number, string][] = []; let now = 0; p.onStart = (_z, t) => log.push([now, t]);
+      let endAt = 0; let was = false;
+      for (; now < 600; now += 1 / 30) {
+        p.update(1 / 30); const on = !!p.zones.moon.playing;
+        if (on && !was) { const gap = now - endAt; expect(gap).toBeGreaterThanOrEqual(MOON.IDLE_EVERY[0] - 0.1); expect(gap).toBeLessThanOrEqual(MOON.IDLE_EVERY[1] + 0.1); }
+        if (!on && was) endAt = now; was = on;
+      }
+      const idles = log.filter(([, t]) => MOON.idle.includes(t)).map(([, t]) => t), gags = log.filter(([, t]) => MOON.gags.includes(t));
+      for (let i = 1; i < idles.length; i++) expect(idles[i]).not.toBe(idles[i - 1]);
+      for (let i = 1; i < gags.length; i++) { expect(gags[i][1]).not.toBe(gags[i - 1][1]); expect(gags[i][0] - gags[i - 1][0]).toBeGreaterThanOrEqual(MOON.GAG_EVERY[0] - 0.1); expect(gags[i][0] - gags[i - 1][0]).toBeLessThanOrEqual(MOON.GAG_EVERY[1] + MOON.IDLE_EVERY[1] + 1.1); }
+      expect(gags.length).toBeGreaterThanOrEqual(8); expect(idles.length).toBeGreaterThan(gags.length);
+      expect(log.some(([, t]) => t === 'judge')).toBe(false); // judge only on a cue
+    }
+  });
+  it('cues: two misses -> judge, danger -> judge or bug, Frenzy -> slot, stage clear -> wink', () => {
+    const one = (cue: string, r = 0.5) => { const p = mk(() => r); let s = ''; p.onStart = (_z, t) => { s = t; }; p.cue(cue); return s; };
+    expect(one('missStreak2')).toBe('judge'); expect(one('frenzyOn')).toBe('slot'); expect(one('stageClear')).toBe('wink');
+    expect(one('dangerOn', 0.1)).toBe('judge'); expect(one('dangerOn', 0.9)).toBe('bug');
+  });
+  it('takes that were not built are left out (only Sheet A)', () => {
+    const p = mk(Math.random, ['blink', 'look', 'wink', 'hangover']); const seen = new Set<string>(); p.onStart = (_z, t) => seen.add(t);
+    for (let t = 0; t < 300; t += 1 / 30) p.update(1 / 30);
+    expect([...seen].sort()).toEqual(['blink', 'hangover', 'look', 'wink']);
   });
 });

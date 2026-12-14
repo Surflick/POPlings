@@ -40,7 +40,8 @@ export const SCENE_SOUND: Record<string, string> = {
   slime_ambient: 'scn_ooze_drip', slime_react: 'scn_ooze_wobble', slime_party: 'scn_ooze_wobble',
   tube_react: 'scn_tube_surge', tube_rude: 'scn_pipe_leak', tube_panic: 'scn_pipe_rattle', tube_party: 'scn_ooze_wobble',
   sprinkler_react: 'scn_geyser', sprinkler_party: 'scn_geyser', sprinkler_panic: 'scn_sputter', sprinkler_mischief: 'scn_hose_bulge',
-  moon_ambient: 'scn_moon_blink', moon_react: 'scn_moon_shock', moon_rude: 'scn_moon_gross', moon_panic: 'scn_moon_panic', moon_party: 'scn_moon_slot',
+  // 0.9g moon eye: the idles (blink, look) are silent; the gags and cued takes reuse the old moon sounds
+  moon_wink: 'scn_moon_blink', moon_hangover: 'scn_moon_gross', moon_bug: 'scn_moon_panic', moon_doze: 'scn_moon_shock', moon_slot: 'scn_moon_slot', moon_judge: 'scn_moon_gross',
   windows_ambient: 'scn_window_blink', windows_panic: 'scn_window_blink', windows_party: 'scn_window_disco',
   mailbox_react: 'scn_mailbox_chomp', mailbox_rude: 'scn_mailbox_gag', mailbox_panic: 'scn_mailbox_chatter', mailbox_party: 'scn_mailbox_headbang', mailbox_mischief: 'scn_mailbox_chomp',
   gnomes_right_react: 'scn_gnome_jump', gnomes_left_rude: 'scn_gnome_moon', gnomes_right_rude: 'scn_gnome_burp', gnomes_right_mischief: 'scn_gnome_jump',

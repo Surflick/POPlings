@@ -25,9 +25,9 @@ export const AMBIENT: Record<string, { take: string; every?: [number, number]; l
 
 type Entry = { zone: string; take: string };
 const PARTY: Entry[] = [
-  { zone: 'gnomes_left', take: 'party' }, { zone: 'gnomes_right', take: 'party' }, { zone: 'mailbox', take: 'party' }, { zone: 'moon', take: 'party' }, { zone: 'windows', take: 'party' },
+  { zone: 'gnomes_left', take: 'party' }, { zone: 'gnomes_right', take: 'party' }, { zone: 'mailbox', take: 'party' }, { zone: 'windows', take: 'party' },
   { zone: 'sprinkler', take: 'party' }, { zone: 'slime', take: 'party' }, { zone: 'tube', take: 'party' },
-];
+]; // (0.9g: the moon is not in the party: it winks on stage clear and plays the slot machine on Frenzy, see MOON)
 /**
  * Gameplay cues -> performances (0.9). Where several entries name the same zone, one of them is picked at random; one performance per zone at a time, always finishing.
  * Cues (set in game.ts): miss, missStreak2, missStreak3, push, drop4, mult2 (multiplier reached x2), mult3 (x3 or more), multiplierReset, pop5, frenzyOn, frenzyOff, dangerOn, dangerOff, stageClear.
@@ -35,7 +35,7 @@ const PARTY: Entry[] = [
  */
 export const CUES: Record<string, Entry[]> = {
   miss: [{ zone: 'mailbox', take: 'react' }, { zone: 'mailbox', take: 'rude' }], // chomp (B) or gag (C)
-  missStreak2: [{ zone: 'moon', take: 'rude' }], // eye roll
+  missStreak2: [{ zone: 'moon', take: 'judge' }], // 0.9g: the moon's suspicious squint + eye roll
   missStreak3: [{ zone: 'gnomes_left', take: 'rude' }], // mooning
   mult2: [{ zone: 'tube', take: 'party' }], // tube pulse (E)
   mult3: [{ zone: 'tube', take: 'react' }], // flood of the dial face + squirt (B), x3 and up
@@ -46,14 +46,15 @@ export const CUES: Record<string, Entry[]> = {
   ],
   drop4: [{ zone: 'sprinkler', take: 'react' }], // geyser
   pop5: [{ zone: 'slime', take: 'react' }], // slime wobble
-  frenzyOn: [{ zone: 'tube', take: 'react' }, { zone: 'moon', take: 'react' }, { zone: 'transformer', take: 'mischief' }],
+  frenzyOn: [{ zone: 'tube', take: 'react' }, { zone: 'moon', take: 'slot' }, { zone: 'transformer', take: 'mischief' }], // moon: slot-machine iris (0.9g)
   frenzyOff: [],
-  dangerOn: [],
+  dangerOn: [{ zone: 'moon', take: 'judge' }, { zone: 'moon', take: 'bug' }], // 0.9g: the moon judges you or gets a bug in the eye (one at random); the panic zones run separately (DANGER_PANIC)
   dangerOff: [],
-  stageClear: PARTY,
+  stageClear: [...PARTY, { zone: 'moon', take: 'wink' }], // the moon winks
 };
 
-/** Danger (0.9e): the panic performance plays ONCE on 2-3 random zones when danger starts, then on 1-2 random zones at most every DANGER_REPEAT seconds while it lasts; leaving danger stops the repeats. (Moon excluded.) */
+/** Danger (0.9e): the panic performance plays ONCE on 2-3 random zones when danger starts, then on 1-2 random zones at most every DANGER_REPEAT seconds while it lasts; leaving danger stops the repeats.
+ *  (The moon is not a panic zone: it has its own dangerOn cue in CUES, judge or bug.) */
 export const DANGER_PANIC: Entry[] = [
   { zone: 'mailbox', take: 'panic' }, { zone: 'sprinkler', take: 'panic' }, { zone: 'tube', take: 'panic' }, { zone: 'gnomes_left', take: 'panic' }, { zone: 'gnomes_right', take: 'panic' },
 ];
@@ -70,6 +71,11 @@ export const GAGS: { id: string; perfs: Entry[] }[] = [
   { id: 'sling', perfs: [{ zone: 'gnomes_right', take: 'mischief' }, { zone: 'mailbox', take: 'mischief' }] },
 ];
 export const GAG_EVERY: [number, number] = [70, 130]; // never while in danger
+
+/** 0.9g the eyeball moon (tools/mooneye.py): its own little scheduler. While the moon zone is idle it plays an idle (blink / look-around) every
+ *  IDLE_EVERY s, never the same one twice in a row; when its gag clock (GAG_EVERY s) has run out, the next idle slot plays a random gag instead,
+ *  never the same gag twice in a row. Cues (CUES above) still reach it the normal way. Takes that were not built are simply left out. */
+export const MOON = { idle: ['blink', 'look'], gags: ['wink', 'hangover', 'bug', 'doze', 'slot'], IDLE_EVERY: [5, 12] as [number, number], GAG_EVERY: [25, 50] as [number, number] };
 const LINK_TIMEOUT = 12; // a linked group gives up if some zone stays busy this long
 
 /** One zone: idle (plate visible) -> playing one performance to its end -> idle. Cues that arrive while busy are queued, latest wins. */
@@ -171,11 +177,14 @@ export class Patches {
   /** Sound hook: a performance of `zone` / `take` just started (x = the patch's centre on screen, for panning). */
   onStart: ((zone: string, take: string, x: number) => void) | null = null;
   gagTimer: number;
-  /** Zones switched off (their assets stay on disk): 'moon' - the sign-excluded moon patches split the eyeball's iris over the plate, so the moon stays the static plate moon. */
-  static disabled = new Set<string>(['moon']);
+  /** Zones switched off (their assets stay on disk). (0.9c-0.9g the moon was off: its old takes split the iris; the 0.9g takes are filmed on the clean plate.) */
+  static disabled = new Set<string>();
+  /** The moon's scheduler (MOON): seconds to its next idle slot and to its next gag, and the last idle / gag it played. */
+  moonIdle = 0; moonGag = 0; lastMoonIdle = ''; lastMoonGag = '';
 
   constructor(private data: PatchData | null, private rand: () => number = Math.random) {
     this.gagTimer = GAG_EVERY[0] + this.rand() * (GAG_EVERY[1] - GAG_EVERY[0]);
+    this.moonIdle = this.between(MOON.IDLE_EVERY); this.moonGag = this.between(MOON.GAG_EVERY);
     if (!data) return;
     this.order = data.order.filter((z) => !Patches.disabled.has(z) && data.zones[z] && Object.keys(data.zones[z].perf).length);
     for (const [a, b] of data.conflicts ?? []) {
@@ -184,7 +193,10 @@ export class Patches {
     }
     for (const z of this.order) {
       const zone = new Zone(z, data.zones[z].perf, this.rand); this.zones[z] = zone; this.mode[z] = data.zones[z].mode;
-      zone.onStart = (take) => { const p = zone.perf[take]; this.onStart?.(z, take, p.x + p.w / 2); };
+      zone.onStart = (take) => {
+        if (z === 'moon') { if (MOON.gags.includes(take)) this.lastMoonGag = take; else if (MOON.idle.includes(take)) this.lastMoonIdle = take; } // a cued gag counts too: never the same twice in a row
+        const p = zone.perf[take]; this.onStart?.(z, take, p.x + p.w / 2);
+      };
       zone.clock = () => this.now;
       zone.gate = (take, anchor) => this.gate(zone, take, anchor, false);
     }
@@ -264,6 +276,7 @@ export class Patches {
         this.pendingGag = null;
       } else if (g.wait > LINK_TIMEOUT) { for (const e of g.perfs) this.zones[e.zone].linkHold = null; this.pendingGag = null; }
     }
+    this.moonTick(dt);
     if (this.inDanger) { this.dangerTimer -= dt; if (this.dangerTimer <= 0) { this.panic(DANGER_AGAIN); this.dangerTimer = this.between(DANGER_REPEAT); } }
     this.gagTimer -= dt;
     if (this.gagTimer <= 0 && this.inDanger) this.gagTimer = 4; // no gags during danger
@@ -272,6 +285,20 @@ export class Patches {
       if (ready.length) { const x = ready[Math.floor(this.rand() * ready.length)]; this.startGag(x.perfs); this.gagTimer = GAG_EVERY[0] + this.rand() * (GAG_EVERY[1] - GAG_EVERY[0]); }
       else this.gagTimer = 4;
     }
+  }
+
+  /** MOON: idle every IDLE_EVERY s while the moon is quiet (the clock only runs while it is idle, so a cue pushes the next idle back); a gag replaces the idle once its clock is out. */
+  private moonTick(dt: number) {
+    const z = this.zones.moon; if (!z) return;
+    this.moonGag -= dt;
+    if (!z.idle || z.linkHold) return;
+    this.moonIdle -= dt; if (this.moonIdle > 0) return;
+    const pick = (list: string[], last: string) => { const ok = list.filter((t) => z.perf[t]); const fresh = ok.length > 1 ? ok.filter((t) => t !== last) : ok; return fresh.length ? fresh[Math.floor(this.rand() * fresh.length)] : null; };
+    const gag = this.moonGag <= 0 ? pick(MOON.gags, this.lastMoonGag) : null;
+    const take = gag ?? pick(MOON.idle, this.lastMoonIdle);
+    if (gag) { this.lastMoonGag = gag; this.moonGag = this.between(MOON.GAG_EVERY); } else if (take) this.lastMoonIdle = take;
+    if (take) z.cue(take);
+    this.moonIdle = this.between(MOON.IDLE_EVERY);
   }
 
   /** The playing zones in drawing order: ambients first (scene order), then the others by start time (overlapping ones only ever meet while

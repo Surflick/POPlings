@@ -17,7 +17,7 @@ const BASE = 'assets/pack/';
 const BUDGET = 220e6; // decoded bytes of unpinned chunks kept around for re-use
 const KEEP_MS = 2500; // never close a chunk used this recently
 /** Atlases with every chunk kept decoded: always on screen (the idles loop all the time, the cannon is scrubbed by the aim, the ambients loop). */
-const PINNED = /^(clips\/cannon|clips\/fizz_idle|clips\/pop_idle|patches\/\w+_ambient)\.webp$/;
+const PINNED = /^(clips\/cannon|clips\/fizz_idle|clips\/pop_idle|patches\/\w+_ambient|patches\/moon_(blink|look))\.webp$/; // (0.9g: the moon's idles play every 5-12 s)
 /** Atlases with their first TWO chunks kept: Fizz's deliveries can start the same frame they are chosen and play 1.25-1.5x (3.5x when fired early). */
 const PIN2 = /^clips\/fizzdeliv_/;
 

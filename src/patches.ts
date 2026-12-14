@@ -76,6 +76,19 @@ export const GAG_EVERY: [number, number] = [70, 130]; // never while in danger
  *  IDLE_EVERY s, never the same one twice in a row; when its gag clock (GAG_EVERY s) has run out, the next idle slot plays a random gag instead,
  *  never the same gag twice in a row. Cues (CUES above) still reach it the normal way. Takes that were not built are simply left out. */
 export const MOON = { idle: ['blink', 'look'], gags: ['wink', 'hangover', 'bug', 'doze', 'slot'], IDLE_EVERY: [5, 12] as [number, number], GAG_EVERY: [25, 50] as [number, number] };
+/** Moon sounds, each on the frame (24 fps) where its move happens. `peak` is the loudness it should reach (dBFS); the source files differ a lot, so
+ *  the volume is worked out from each file's own peak. Frames are read by the player, so a pause or a restart never leaves a late sound behind. */
+export type MoonCue = { f: number; name: string; volume: number; rate?: number };
+const PEAK: Record<string, number> = { scn_moon_blink: -20, scn_moon_gross: -18.7, scn_moon_panic: -0.1, scn_moon_shock: -16.4, scn_moon_slot: -22.6, scn_ooze_wobble: -4.4, scn_ooze_drip: -24.5, stick: -25, bounce: -23.7, swap: -3, ui_click: -32 };
+const cue = (f: number, name: string, peak: number, rate = 1): MoonCue => ({ f, name, rate, volume: Math.round(100 * 10 ** ((peak - PEAK[name]) / 20) / (name.startsWith('scn_') ? 0.63 : 0.9)) / 100 });
+export const MOON_SOUNDS: Record<string, MoonCue[]> = {
+  wink: [cue(27, 'stick', -13, 0.8), cue(80, 'scn_moon_blink', -9), cue(81, 'scn_ooze_wobble', -12, 1.2), cue(88, 'stick', -13, 1.3)], // lids come half down, full wink, open
+  hangover: [cue(27, 'scn_moon_gross', -9), cue(44, 'scn_ooze_wobble', -11, 0.6), cue(68, 'swap', -12, 0.7), cue(82, 'scn_moon_blink', -12, 0.8)], // veins, pupil swells, snaps small, recovers
+  bug: [cue(8, 'scn_moon_panic', -8), cue(14, 'stick', -13, 1.3), cue(20, 'stick', -13, 1.5), cue(26, 'scn_ooze_drip', -10), cue(36, 'swap', -13, 1.2)], // smack, blinks, tear, opens
+  doze: [cue(12, 'scn_ooze_wobble', -15, 0.55), cue(30, 'stick', -14, 0.7), cue(42, 'scn_moon_shock', -7), cue(56, 'bounce', -13, 1.2), cue(68, 'bounce', -13, 1.4), cue(74, 'bounce', -13, 1.3)], // droops, shuts, jolts, darts about
+  slot: [cue(10, 'scn_moon_slot', -10), ...[19, 25, 32, 38, 44, 51, 57, 63, 70].map((f) => cue(f, 'ui_click', -13, 1.1)), cue(76, 'swap', -11, 0.7), cue(82, 'scn_ooze_wobble', -11, 1.3), cue(90, 'bounce', -10)], // spin with a tick per stop, double vision, settle
+  judge: [cue(10, 'stick', -13, 0.8), cue(52, 'scn_moon_gross', -9, 0.8), cue(78, 'stick', -11, 0.7)], // lid slides, eye roll, disgusted stare
+};
 const LINK_TIMEOUT = 12; // a linked group gives up if some zone stays busy this long
 
 /** One zone: idle (plate visible) -> playing one performance to its end -> idle. Cues that arrive while busy are queued, latest wins. */
@@ -177,6 +190,9 @@ export class Patches {
   /** Sound hook: a performance of `zone` / `take` just started (x = the patch's centre on screen, for panning). */
   onStart: ((zone: string, take: string, x: number) => void) | null = null;
   gagTimer: number;
+  /** Sound hook for MOON_SOUNDS: the playing moon take has reached a cue's frame. */
+  onMoonCue: ((cue: MoonCue, x: number) => void) | null = null;
+  private moonSeen: { playing: Zone['playing']; f: number } = { playing: null, f: -1 };
   /** Zones switched off (their assets stay on disk). (0.9c-0.9g the moon was off: its old takes split the iris; the 0.9g takes are filmed on the clean plate.) */
   static disabled = new Set<string>();
   /** The moon's scheduler (MOON): seconds to its next idle slot and to its next gag, and the last idle / gag it played. */
@@ -277,6 +293,7 @@ export class Patches {
       } else if (g.wait > LINK_TIMEOUT) { for (const e of g.perfs) this.zones[e.zone].linkHold = null; this.pendingGag = null; }
     }
     this.moonTick(dt);
+    this.moonSoundTick();
     if (this.inDanger) { this.dangerTimer -= dt; if (this.dangerTimer <= 0) { this.panic(DANGER_AGAIN); this.dangerTimer = this.between(DANGER_REPEAT); } }
     this.gagTimer -= dt;
     if (this.gagTimer <= 0 && this.inDanger) this.gagTimer = 4; // no gags during danger
@@ -285,6 +302,14 @@ export class Patches {
       if (ready.length) { const x = ready[Math.floor(this.rand() * ready.length)]; this.startGag(x.perfs); this.gagTimer = GAG_EVERY[0] + this.rand() * (GAG_EVERY[1] - GAG_EVERY[0]); }
       else this.gagTimer = 4;
     }
+  }
+
+  private moonSoundTick() {
+    const z = this.zones.moon, pl = z?.playing; if (!pl) return;
+    if (this.moonSeen.playing !== pl) this.moonSeen = { playing: pl, f: -1 };
+    const fr = z.frame(); if (!fr) return;
+    for (const c of MOON_SOUNDS[pl.take] ?? []) if (c.f > this.moonSeen.f && c.f <= fr.f) this.onMoonCue?.(c, fr.perf.x + fr.perf.w / 2);
+    this.moonSeen.f = fr.f;
   }
 
   /** MOON: idle every IDLE_EVERY s while the moon is quiet (the clock only runs while it is idle, so a cue pushes the next idle back); a gag replaces the idle once its clock is out. */

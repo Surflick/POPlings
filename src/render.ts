@@ -211,6 +211,7 @@ export async function loadAssets(g: Game) {
   patchData = await optionalJson<PatchData>('assets/patches/patches.json');
   patches = new Patches(patchData); (window as any).__patches = patches;
   patches.onStart = (zone, take, x) => { const n = SCENE_SOUND[`${zone}_${take}`]; if (n) audio.play(n, { pan: audio.panOf(x), pitchJitter: 0.04 }); const l = SCENE_LOOP[`${zone}_${take}`]; if (l) audio.loop(l, 0.5, audio.panOf(x)); }; // one sound per patch performance start, panned by where the patch is // debugging: zone states
+  patches.onMoonCue = (c, x) => audio.play(c.name, { volume: c.volume, rate: c.rate, pan: audio.panOf(x), pitchJitter: 0.03 });
   const patchLoads = patches.files().filter((f) => { if (!hasFrames(`patches/${f}`)) return true; packed.push(`patches/${f}`); return false; }).map((f) => loadPic(`assets/patches/${f}`).then((im) => patches.setImage(f, im)));
   patches.drawFrame = (ctx, file, f, x, y, kx, ky) => drawFrame(ctx, `patches/${file}`, f, x, y, kx, ky);
   const gm2 = await optionalJson<GagMeta>('assets/patches/idlegag.json'); // 0.9g idle gag (tools/idlegag.py); optional: no file, no gag

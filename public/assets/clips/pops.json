@@ -1,0 +1,74 @@
+{
+ "pink": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "yellow": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "teal": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "purple": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "lime": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "orange": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "red": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "white": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "shell": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "shellplain": {
+  "frames": 20,
+  "size": 270,
+  "fps": 24,
+  "ball": 95.0
+ },
+ "v_paint": {
+  "frames": 16,
+  "size": 324,
+  "fps": 24,
+  "ball": 114.0
+ },
+ "v_ooze": {
+  "frames": 16,
+  "size": 324,
+  "fps": 24,
+  "ball": 114.0
+ }
+}

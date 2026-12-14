@@ -1,0 +1,1016 @@
+{
+ "fps": 24,
+ "order": [
+  "tube",
+  "sprinkler",
+  "slime",
+  "moon",
+  "windows",
+  "door",
+  "bin",
+  "chimney",
+  "clouds",
+  "lamp",
+  "transformer",
+  "gnomes_left",
+  "gnomes_right",
+  "mailbox"
+ ],
+ "zones": {
+  "tube": {
+   "mode": "box",
+   "perf": {
+    "ambient": {
+     "file": "tube_ambient.webp",
+     "x": 235,
+     "y": 654,
+     "w": 227,
+     "h": 291,
+     "frames": 121,
+     "cols": 24,
+     "fw": 170,
+     "fh": 218,
+     "fps": 24,
+     "source": [
+      0,
+      120
+     ]
+    },
+    "react": {
+     "file": "tube_react.webp",
+     "x": 177,
+     "y": 268,
+     "w": 513,
+     "h": 677,
+     "frames": 48,
+     "cols": 10,
+     "fw": 385,
+     "fh": 508,
+     "fps": 24,
+     "source": [
+      50,
+      97
+     ]
+    },
+    "rude": {
+     "file": "tube_rude.webp",
+     "x": 375,
+     "y": 680,
+     "w": 59,
+     "h": 80,
+     "frames": 40,
+     "cols": 40,
+     "fw": 59,
+     "fh": 80,
+     "fps": 24,
+     "source": [
+      10,
+      49
+     ]
+    },
+    "panic": {
+     "file": "tube_panic.webp",
+     "x": 235,
+     "y": 625,
+     "w": 283,
+     "h": 320,
+     "frames": 121,
+     "cols": 19,
+     "fw": 212,
+     "fh": 240,
+     "fps": 24,
+     "source": [
+      0,
+      120
+     ]
+    },
+    "party": {
+     "file": "tube_party.webp",
+     "x": 235,
+     "y": 702,
+     "w": 272,
+     "h": 243,
+     "frames": 121,
+     "cols": 20,
+     "fw": 204,
+     "fh": 182,
+     "fps": 24,
+     "source": [
+      0,
+      120
+     ]
+    }
+   }
+  },
+  "sprinkler": {
+   "mode": "box",
+   "perf": {
+    "ambient": {
+     "file": "sprinkler_ambient.webp",
+     "x": 5,
+     "y": 800,
+     "w": 435,
+     "h": 208,
+     "frames": 121,
+     "cols": 12,
+     "fw": 326,
+     "fh": 156,
+     "fps": 24,
+     "source": [
+      0,
+      120
+     ]
+    },
+    "react": {
+     "file": "sprinkler_react.webp",
+     "x": 5,
+     "y": 640,
+     "w": 435,
+     "h": 388,
+     "frames": 121,
+     "cols": 12,
+     "fw": 326,
+     "fh": 291,
+     "fps": 24,
+     "source": [
+      0,
+      120
+     ]
+    },
+    "panic": {
+     "file": "sprinkler_panic.webp",
+     "x": 0,
+     "y": 814,
+     "w": 431,
+     "h": 195,
+     "frames": 121,
+     "cols": 12,
+     "fw": 323,
+     "fh": 146,
+     "fps": 24,
+     "source": [
+      0,
+      120
+     ]
+    },
+    "party": {
+     "file": "sprinkler_party.webp",
+     "x": 0,
+     "y": 640,
+     "w": 440,
+     "h": 366,
+     "frames": 121,
+     "cols": 12,
+     "fw": 330,
+     "fh": 274,
+     "fps": 24,
+     "source": [
+      0,
+      120
+     ]
+    },
+    "mischief": {
+     "file": "sprinkler_mischief.webp",
+     "x": 0,
+     "y": 565,
+     "w": 440,
+     "h": 443,
+     "frames": 144,
+     "cols": 12,
+     "fw": 330,
+     "fh": 332,
+     "fps": 24,
+     "source": [
+      0,
+      143
+     ]
+    }
+   }
+  },
+  "slime": {
+   "mode": "motion",
+   "perf": {
+    "ambient": {
+     "file": "slime_ambient.webp",
+     "x": 1140,
+     "y": 40,
+     "w": 63,
+     "h": 261,
+     "frames": 109,
+     "cols": 65,
+     "fw": 63,
+     "fh": 261,
+     "fps": 24,
+     "source": [
+      12,
+      120
+     ]
+    },
+    "react": {
+     "file": "slime_react.webp",
+     "x": 1066,
+     "y": 9,
+     "w": 198,
+     "h": 350,
+     "frames": 48,
+     "cols": 20,
+     "fw": 198,
+     "fh": 350,
+     "fps": 24,
+     "source": [
+      68,
+      115
+     ]
+    },
+    "party": {
+     "file": "slime_party.webp",
+     "x": 1072,
+     "y": 5,
+     "w": 184,
+     "h": 101,
+     "frames": 39,
+     "cols": 22,
+     "fw": 184,
+     "fh": 101,
+     "fps": 24,
+     "source": [
+      20,
+      58
+     ]
+    }
+   }
+  },
+  "moon": {
+   "mode": "box",
+   "perf": {
+    "party": {
+     "file": "moon_party.webp",
+     "x": 1626,
+     "y": 36,
+     "w": 84,
+     "h": 121,
+     "frames": 98,
+     "cols": 48,
+     "fw": 84,
+     "fh": 121,
+     "fps": 24,
+     "source": [
+      10,
+      107
+     ]
+    },
+    "ambient": {
+     "file": "moon_ambient.webp",
+     "x": 1587,
+     "y": 9,
+     "w": 166,
+     "h": 159,
+     "frames": 63,
+     "cols": 24,
+     "fw": 166,
+     "fh": 159,
+     "fps": 24,
+     "source": [
+      37,
+      99
+     ]
+    },
+    "react": {
+     "file": "moon_react.webp",
+     "x": 1588,
+     "y": 8,
+     "w": 166,
+     "h": 169,
+     "frames": 83,
+     "cols": 24,
+     "fw": 166,
+     "fh": 169,
+     "fps": 24,
+     "source": [
+      31,
+      113
+     ]
+    },
+    "rude": {
+     "file": "moon_rude.webp",
+     "x": 1581,
+     "y": 8,
+     "w": 177,
+     "h": 168,
+     "frames": 94,
+     "cols": 23,
+     "fw": 177,
+     "fh": 168,
+     "fps": 24,
+     "source": [
+      14,
+      107
+     ]
+    },
+    "panic": {
+     "file": "moon_panic.webp",
+     "x": 1577,
+     "y": 0,
+     "w": 343,
+     "h": 227,
+     "frames": 100,
+     "cols": 11,
+     "fw": 343,
+     "fh": 227,
+     "fps": 24,
+     "source": [
+      8,
+      107
+     ]
+    }
+   }
+  },
+  "windows": {
+   "mode": "box",
+   "perf": {
+    "ambient": {
+     "file": "windows_ambient.webp",
+     "x": 1460,
+     "y": 432,
+     "w": 118,
+     "h": 73,
+     "frames": 39,
+     "cols": 34,
+     "fw": 118,
+     "fh": 73,
+     "fps": 24,
+     "source": [
+      59,
+      97
+     ]
+    },
+    "panic": {
+     "file": "windows_panic.webp",
+     "x": 1459,
+     "y": 427,
+     "w": 119,
+     "h": 81,
+     "frames": 91,
+     "cols": 34,
+     "fw": 119,
+     "fh": 81,
+     "fps": 24,
+     "source": [
+      9,
+      99
+     ]
+    },
+    "party": {
+     "file": "windows_party.webp",
+     "x": 1459,
+     "y": 426,
+     "w": 120,
+     "h": 167,
+     "frames": 104,
+     "cols": 34,
+     "fw": 120,
+     "fh": 167,
+     "fps": 24,
+     "source": [
+      17,
+      120
+     ]
+    }
+   }
+  },
+  "door": {
+   "mode": "box",
+   "perf": {
+    "neigh": {
+     "file": "door_neigh.webp",
+     "x": 1500,
+     "y": 505,
+     "w": 75,
+     "h": 110,
+     "frames": 60,
+     "cols": 54,
+     "fw": 75,
+     "fh": 110,
+     "fps": 24,
+     "source": [
+      10,
+      69
+     ]
+    }
+   }
+  },
+  "bin": {
+   "mode": "box",
+   "perf": {
+    "neigh": {
+     "file": "bin_neigh.webp",
+     "x": 1680,
+     "y": 545,
+     "w": 84,
+     "h": 64,
+     "frames": 59,
+     "cols": 48,
+     "fw": 84,
+     "fh": 64,
+     "fps": 24,
+     "source": [
+      21,
+      79
+     ]
+    }
+   }
+  },
+  "chimney": {
+   "mode": "box",
+   "perf": {}
+  },
+  "clouds": {
+   "mode": "motion",
+   "perf": {
+    "neigh": {
+     "file": "clouds_neigh.webp",
+     "x": 211,
+     "y": 97,
+     "w": 349,
+     "h": 248,
+     "frames": 94,
+     "cols": 11,
+     "fw": 349,
+     "fh": 248,
+     "fps": 24,
+     "source": [
+      27,
+      120
+     ]
+    }
+   }
+  },
+  "lamp": {
+   "mode": "box",
+   "perf": {
+    "mischief": {
+     "file": "lamp_mischief.webp",
+     "x": 170,
+     "y": 262,
+     "w": 170,
+     "h": 88,
+     "frames": 40,
+     "cols": 24,
+     "fw": 170,
+     "fh": 88,
+     "fps": 24,
+     "source": [
+      70,
+      109
+     ]
+    }
+   }
+  },
+  "transformer": {
+   "mode": "box",
+   "perf": {
+    "panic": {
+     "file": "transformer_panic.webp",
+     "x": 100,
+     "y": 100,
+     "w": 213,
+     "h": 185,
+     "frames": 34,
+     "cols": 19,
+     "fw": 213,
+     "fh": 185,
+     "fps": 24,
+     "source": [
+      40,
+      73
+     ]
+    },
+    "mischief": {
+     "file": "transformer_mischief.webp",
+     "x": 100,
+     "y": 100,
+     "w": 213,
+     "h": 185,
+     "frames": 32,
+     "cols": 19,
+     "fw": 213,
+     "fh": 185,
+     "fps": 24,
+     "source": [
+      68,
+      99
+     ]
+    }
+   }
+  },
+  "gnomes_left": {
+   "mode": "box",
+   "perf": {
+    "rude": {
+     "file": "gnomes_left_rude.webp",
+     "x": 20,
+     "y": 556,
+     "w": 146,
+     "h": 119,
+     "frames": 93,
+     "cols": 28,
+     "fw": 146,
+     "fh": 119,
+     "fps": 24,
+     "source": [
+      8,
+      100
+     ]
+    },
+    "panic": {
+     "file": "gnomes_left_panic.webp",
+     "x": 5,
+     "y": 545,
+     "w": 195,
+     "h": 135,
+     "frames": 92,
+     "cols": 21,
+     "fw": 195,
+     "fh": 135,
+     "fps": 24,
+     "source": [
+      9,
+      100
+     ]
+    },
+    "party": {
+     "file": "gnomes_left_party.webp",
+     "x": 31,
+     "y": 556,
+     "w": 143,
+     "h": 120,
+     "frames": 117,
+     "cols": 28,
+     "fw": 143,
+     "fh": 120,
+     "fps": 24,
+     "source": [
+      4,
+      120
+     ]
+    }
+   }
+  },
+  "gnomes_right": {
+   "mode": "box",
+   "perf": {
+    "react": {
+     "file": "gnomes_right_react.webp",
+     "x": 1580,
+     "y": 443,
+     "w": 145,
+     "h": 237,
+     "frames": 90,
+     "cols": 28,
+     "fw": 145,
+     "fh": 237,
+     "fps": 24,
+     "source": [
+      12,
+      101
+     ]
+    },
+    "rude": {
+     "file": "gnomes_right_rude.webp",
+     "x": 1540,
+     "y": 491,
+     "w": 186,
+     "h": 179,
+     "frames": 95,
+     "cols": 22,
+     "fw": 186,
+     "fh": 179,
+     "fps": 24,
+     "source": [
+      6,
+      100
+     ]
+    },
+    "panic": {
+     "file": "gnomes_right_panic.webp",
+     "x": 1560,
+     "y": 544,
+     "w": 190,
+     "h": 136,
+     "frames": 92,
+     "cols": 21,
+     "fw": 190,
+     "fh": 136,
+     "fps": 24,
+     "source": [
+      8,
+      99
+     ]
+    },
+    "party": {
+     "file": "gnomes_right_party.webp",
+     "x": 1577,
+     "y": 532,
+     "w": 166,
+     "h": 139,
+     "frames": 103,
+     "cols": 24,
+     "fw": 166,
+     "fh": 139,
+     "fps": 24,
+     "source": [
+      6,
+      108
+     ]
+    },
+    "mischief": {
+     "file": "gnomes_right_mischief.webp",
+     "x": 1560,
+     "y": 540,
+     "w": 190,
+     "h": 140,
+     "frames": 80,
+     "cols": 21,
+     "fw": 190,
+     "fh": 140,
+     "fps": 24,
+     "source": [
+      8,
+      87
+     ]
+    }
+   }
+  },
+  "mailbox": {
+   "mode": "box",
+   "perf": {
+    "react": {
+     "file": "mailbox_react.webp",
+     "x": 1391,
+     "y": 640,
+     "w": 249,
+     "h": 270,
+     "frames": 60,
+     "cols": 16,
+     "fw": 249,
+     "fh": 270,
+     "fps": 24,
+     "source": [
+      4,
+      63
+     ]
+    },
+    "rude": {
+     "file": "mailbox_rude.webp",
+     "x": 1351,
+     "y": 640,
+     "w": 289,
+     "h": 305,
+     "frames": 84,
+     "cols": 14,
+     "fw": 289,
+     "fh": 305,
+     "fps": 24,
+     "source": [
+      26,
+      109
+     ]
+    },
+    "panic": {
+     "file": "mailbox_panic.webp",
+     "x": 1357,
+     "y": 640,
+     "w": 283,
+     "h": 281,
+     "frames": 94,
+     "cols": 14,
+     "fw": 283,
+     "fh": 281,
+     "fps": 24,
+     "source": [
+      12,
+      105
+     ]
+    },
+    "party": {
+     "file": "mailbox_party.webp",
+     "x": 1359,
+     "y": 640,
+     "w": 281,
+     "h": 246,
+     "frames": 80,
+     "cols": 14,
+     "fw": 281,
+     "fh": 246,
+     "fps": 24,
+     "source": [
+      24,
+      103
+     ]
+    },
+    "mischief": {
+     "file": "mailbox_mischief.webp",
+     "x": 1359,
+     "y": 640,
+     "w": 281,
+     "h": 273,
+     "frames": 70,
+     "cols": 14,
+     "fw": 281,
+     "fh": 273,
+     "fps": 24,
+     "source": [
+      14,
+      83
+     ]
+    }
+   }
+  }
+ },
+ "conflicts": [
+  [
+   "tube/ambient",
+   "sprinkler/ambient"
+  ],
+  [
+   "tube/ambient",
+   "sprinkler/react"
+  ],
+  [
+   "tube/ambient",
+   "sprinkler/panic"
+  ],
+  [
+   "tube/ambient",
+   "sprinkler/party"
+  ],
+  [
+   "tube/ambient",
+   "sprinkler/mischief"
+  ],
+  [
+   "tube/react",
+   "sprinkler/ambient"
+  ],
+  [
+   "tube/react",
+   "sprinkler/react"
+  ],
+  [
+   "tube/react",
+   "sprinkler/panic"
+  ],
+  [
+   "tube/react",
+   "sprinkler/party"
+  ],
+  [
+   "tube/react",
+   "sprinkler/mischief"
+  ],
+  [
+   "tube/react",
+   "clouds/neigh"
+  ],
+  [
+   "tube/react",
+   "gnomes_left/panic"
+  ],
+  [
+   "tube/rude",
+   "sprinkler/react"
+  ],
+  [
+   "tube/rude",
+   "sprinkler/party"
+  ],
+  [
+   "tube/rude",
+   "sprinkler/mischief"
+  ],
+  [
+   "tube/panic",
+   "sprinkler/ambient"
+  ],
+  [
+   "tube/panic",
+   "sprinkler/react"
+  ],
+  [
+   "tube/panic",
+   "sprinkler/panic"
+  ],
+  [
+   "tube/panic",
+   "sprinkler/party"
+  ],
+  [
+   "tube/panic",
+   "sprinkler/mischief"
+  ],
+  [
+   "tube/party",
+   "sprinkler/ambient"
+  ],
+  [
+   "tube/party",
+   "sprinkler/react"
+  ],
+  [
+   "tube/party",
+   "sprinkler/panic"
+  ],
+  [
+   "tube/party",
+   "sprinkler/party"
+  ],
+  [
+   "tube/party",
+   "sprinkler/mischief"
+  ],
+  [
+   "sprinkler/react",
+   "gnomes_left/rude"
+  ],
+  [
+   "sprinkler/react",
+   "gnomes_left/panic"
+  ],
+  [
+   "sprinkler/react",
+   "gnomes_left/party"
+  ],
+  [
+   "sprinkler/party",
+   "gnomes_left/rude"
+  ],
+  [
+   "sprinkler/party",
+   "gnomes_left/panic"
+  ],
+  [
+   "sprinkler/party",
+   "gnomes_left/party"
+  ],
+  [
+   "sprinkler/mischief",
+   "gnomes_left/rude"
+  ],
+  [
+   "sprinkler/mischief",
+   "gnomes_left/panic"
+  ],
+  [
+   "sprinkler/mischief",
+   "gnomes_left/party"
+  ],
+  [
+   "windows/party",
+   "door/neigh"
+  ],
+  [
+   "door/neigh",
+   "gnomes_right/rude"
+  ],
+  [
+   "bin/neigh",
+   "gnomes_right/react"
+  ],
+  [
+   "bin/neigh",
+   "gnomes_right/rude"
+  ],
+  [
+   "bin/neigh",
+   "gnomes_right/panic"
+  ],
+  [
+   "bin/neigh",
+   "gnomes_right/party"
+  ],
+  [
+   "bin/neigh",
+   "gnomes_right/mischief"
+  ],
+  [
+   "clouds/neigh",
+   "lamp/mischief"
+  ],
+  [
+   "clouds/neigh",
+   "transformer/panic"
+  ],
+  [
+   "clouds/neigh",
+   "transformer/mischief"
+  ],
+  [
+   "lamp/mischief",
+   "transformer/panic"
+  ],
+  [
+   "lamp/mischief",
+   "transformer/mischief"
+  ],
+  [
+   "gnomes_right/react",
+   "mailbox/react"
+  ],
+  [
+   "gnomes_right/react",
+   "mailbox/rude"
+  ],
+  [
+   "gnomes_right/react",
+   "mailbox/panic"
+  ],
+  [
+   "gnomes_right/react",
+   "mailbox/party"
+  ],
+  [
+   "gnomes_right/react",
+   "mailbox/mischief"
+  ],
+  [
+   "gnomes_right/rude",
+   "mailbox/react"
+  ],
+  [
+   "gnomes_right/rude",
+   "mailbox/rude"
+  ],
+  [
+   "gnomes_right/rude",
+   "mailbox/panic"
+  ],
+  [
+   "gnomes_right/rude",
+   "mailbox/party"
+  ],
+  [
+   "gnomes_right/rude",
+   "mailbox/mischief"
+  ],
+  [
+   "gnomes_right/panic",
+   "mailbox/react"
+  ],
+  [
+   "gnomes_right/panic",
+   "mailbox/rude"
+  ],
+  [
+   "gnomes_right/panic",
+   "mailbox/panic"
+  ],
+  [
+   "gnomes_right/panic",
+   "mailbox/party"
+  ],
+  [
+   "gnomes_right/panic",
+   "mailbox/mischief"
+  ],
+  [
+   "gnomes_right/party",
+   "mailbox/react"
+  ],
+  [
+   "gnomes_right/party",
+   "mailbox/rude"
+  ],
+  [
+   "gnomes_right/party",
+   "mailbox/panic"
+  ],
+  [
+   "gnomes_right/party",
+   "mailbox/party"
+  ],
+  [
+   "gnomes_right/party",
+   "mailbox/mischief"
+  ],
+  [
+   "gnomes_right/mischief",
+   "mailbox/react"
+  ],
+  [
+   "gnomes_right/mischief",
+   "mailbox/rude"
+  ],
+  [
+   "gnomes_right/mischief",
+   "mailbox/panic"
+  ],
+  [
+   "gnomes_right/mischief",
+   "mailbox/party"
+  ],
+  [
+   "gnomes_right/mischief",
+   "mailbox/mischief"
+  ]
+ ]
+}

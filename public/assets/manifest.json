@@ -1,0 +1,407 @@
+{
+ "ball_pink.png": [
+  128,
+  128
+ ],
+ "ball_yellow.png": [
+  128,
+  128
+ ],
+ "ball_teal.png": [
+  128,
+  128
+ ],
+ "ball_purple.png": [
+  128,
+  128
+ ],
+ "ball_lime.png": [
+  128,
+  128
+ ],
+ "ball_orange.png": [
+  128,
+  128
+ ],
+ "ball_red.png": [
+  128,
+  128
+ ],
+ "ball_white.png": [
+  128,
+  128
+ ],
+ "item_mailbox.png": [
+  130,
+  160
+ ],
+ "item_flamingo.png": [
+  150,
+  160
+ ],
+ "item_casserole.png": [
+  160,
+  102
+ ],
+ "item_gnome.png": [
+  144,
+  160
+ ],
+ "item_hose.png": [
+  156,
+  160
+ ],
+ "item_grill.png": [
+  136,
+  160
+ ],
+ "item_trash.png": [
+  160,
+  151
+ ],
+ "item_slipper.png": [
+  160,
+  119
+ ],
+ "shell_rainbow.png": [
+  160,
+  160
+ ],
+ "shell_pink.png": [
+  160,
+  160
+ ],
+ "shell_yellow.png": [
+  160,
+  160
+ ],
+ "shell_teal.png": [
+  160,
+  160
+ ],
+ "shell_purple.png": [
+  160,
+  160
+ ],
+ "shell_lime.png": [
+  160,
+  160
+ ],
+ "pop_idle.png": [
+  238,
+  242
+ ],
+ "pop_work.png": [
+  248,
+  250
+ ],
+ "pop_fire.png": [
+  261,
+  253
+ ],
+ "pop_cheer.png": [
+  260,
+  242
+ ],
+ "pop_panic.png": [
+  219,
+  255
+ ],
+ "pop_react.png": [
+  257,
+  268
+ ],
+ "pop_win.png": [
+  260,
+  270
+ ],
+ "pop_lose.png": [
+  269,
+  172
+ ],
+ "fizz_idle.png": [
+  174,
+  239
+ ],
+ "fizz_work.png": [
+  209,
+  241
+ ],
+ "fizz_fire.png": [
+  202,
+  236
+ ],
+ "fizz_cheer.png": [
+  276,
+  240
+ ],
+ "fizz_panic.png": [
+  204,
+  252
+ ],
+ "fizz_react.png": [
+  198,
+  245
+ ],
+ "fizz_win.png": [
+  179,
+  264
+ ],
+ "fizz_lose.png": [
+  274,
+  194
+ ],
+ "hud_cannon.png": [
+  422,
+  366
+ ],
+ "hud_level.png": [
+  300,
+  257
+ ],
+ "hud_score.png": [
+  430,
+  251
+ ],
+ "hud_shots.png": [
+  300,
+  218
+ ],
+ "hud_pause.png": [
+  224,
+  114
+ ],
+ "glyph_0.png": [
+  110,
+  140
+ ],
+ "glyph_1.png": [
+  68,
+  140
+ ],
+ "glyph_2.png": [
+  98,
+  140
+ ],
+ "glyph_3.png": [
+  98,
+  140
+ ],
+ "glyph_4.png": [
+  106,
+  140
+ ],
+ "glyph_5.png": [
+  97,
+  140
+ ],
+ "glyph_6.png": [
+  98,
+  140
+ ],
+ "glyph_7.png": [
+  96,
+  140
+ ],
+ "glyph_8.png": [
+  98,
+  140
+ ],
+ "glyph_9.png": [
+  99,
+  140
+ ],
+ "glyph_plus.png": [
+  104,
+  140
+ ],
+ "glyph_times.png": [
+  100,
+  140
+ ],
+ "glyph_bang.png": [
+  39,
+  140
+ ],
+ "glyph_quest.png": [
+  89,
+  140
+ ],
+ "glyph_comma.png": [
+  41,
+  140
+ ],
+ "glyph_dot.png": [
+  42,
+  140
+ ],
+ "glyph_colon.png": [
+  39,
+  140
+ ],
+ "glyph_dash.png": [
+  79,
+  140
+ ],
+ "glyph_A.png": [
+  123,
+  140
+ ],
+ "glyph_B.png": [
+  104,
+  140
+ ],
+ "glyph_C.png": [
+  113,
+  140
+ ],
+ "glyph_D.png": [
+  112,
+  140
+ ],
+ "glyph_E.png": [
+  95,
+  140
+ ],
+ "glyph_F.png": [
+  94,
+  140
+ ],
+ "glyph_G.png": [
+  118,
+  140
+ ],
+ "glyph_H.png": [
+  110,
+  140
+ ],
+ "glyph_I.png": [
+  42,
+  140
+ ],
+ "glyph_J.png": [
+  97,
+  140
+ ],
+ "glyph_K.png": [
+  111,
+  140
+ ],
+ "glyph_L.png": [
+  96,
+  140
+ ],
+ "glyph_M.png": [
+  141,
+  140
+ ],
+ "glyph_N.png": [
+  115,
+  140
+ ],
+ "glyph_O.png": [
+  120,
+  140
+ ],
+ "glyph_P.png": [
+  97,
+  140
+ ],
+ "glyph_Q.png": [
+  123,
+  140
+ ],
+ "glyph_R.png": [
+  100,
+  140
+ ],
+ "glyph_S.png": [
+  96,
+  140
+ ],
+ "glyph_T.png": [
+  108,
+  140
+ ],
+ "glyph_U.png": [
+  106,
+  140
+ ],
+ "glyph_V.png": [
+  123,
+  140
+ ],
+ "glyph_W.png": [
+  159,
+  140
+ ],
+ "glyph_X.png": [
+  117,
+  140
+ ],
+ "glyph_Y.png": [
+  118,
+  140
+ ],
+ "glyph_Z.png": [
+  108,
+  140
+ ],
+ "hud_frame.png": [
+  1000,
+  1381
+ ],
+ "frame_slice": {
+  "w": 1000,
+  "h": 1381,
+  "hole": [
+   147,
+   147,
+   854,
+   1237
+  ],
+  "margins": {
+   "left": 147,
+   "top": 147,
+   "right": 146,
+   "bottom": 143
+  }
+ },
+ "hud_vhs.png": [
+  453,
+  256
+ ],
+ "vhs_label": [
+  0.304635761589404,
+  0.3125,
+  0.6931567328918322,
+  0.75
+ ],
+ "hud_gauge.png": [
+  290,
+  348
+ ],
+ "hud_needle.png": [
+  300,
+  76
+ ],
+ "needle_hub": [
+  38.57333560131407,
+  38.16948870882655
+ ],
+ "gauge_dial": {
+  "hub": [
+   145.7,
+   146.0
+  ],
+  "arc_deg": [
+   149.0,
+   394.6
+  ],
+  "needle_reach": 88
+ },
+ "shell_white.png": [
+  160,
+  160
+ ]
+}

@@ -1,0 +1,448 @@
+{
+"pop_idle": {
+"frames": 102,
+"cols": 20,
+"tw": 100,
+"th": 22,
+"x0": 35,
+"foot": [
+133.35,
+259.0
+],
+"maxLift": 1.0,
+"set": "pop",
+"clip": "idle"
+},
+"pop_cheer": {
+"frames": 131,
+"cols": 21,
+"tw": 96,
+"th": 22,
+"x0": 63,
+"foot": [
+159.95,
+308.0
+],
+"maxLift": 29.0,
+"set": "pop",
+"clip": "cheer"
+},
+"pop_panic": {
+"frames": 174,
+"cols": 20,
+"tw": 102,
+"th": 22,
+"x0": 44,
+"foot": [
+147.35,
+301.0
+],
+"maxLift": 2.0,
+"set": "pop",
+"clip": "panic"
+},
+"pop_miss": {
+"frames": 166,
+"cols": 22,
+"tw": 92,
+"th": 22,
+"x0": 77,
+"foot": [
+168.35,
+257.6
+],
+"maxLift": 0.6,
+"set": "pop",
+"clip": "miss"
+},
+"pop_win": {
+"frames": 192,
+"cols": 18,
+"tw": 111,
+"th": 22,
+"x0": 39,
+"foot": [
+145.25,
+281.4
+],
+"maxLift": 31.4,
+"set": "pop2",
+"clip": "win"
+},
+"pop_lose": {
+"frames": 177,
+"cols": 10,
+"tw": 201,
+"th": 22,
+"x0": 0,
+"foot": [
+202.65,
+252.0
+],
+"maxLift": 1.0,
+"set": "pop2",
+"clip": "lose"
+},
+"pop_bored": {
+"frames": 215,
+"cols": 20,
+"tw": 101,
+"th": 22,
+"x0": 23,
+"foot": [
+131.25,
+254.8
+],
+"maxLift": 1.8,
+"set": "pop2",
+"clip": "bored"
+},
+"fizz_idle": {
+"frames": 217,
+"cols": 17,
+"tw": 114,
+"th": 22,
+"x0": 3,
+"foot": [
+112.35,
+253.4
+],
+"maxLift": 0.4,
+"set": "fizz",
+"clip": "idle"
+},
+"fizz_cheer": {
+"frames": 68,
+"cols": 21,
+"tw": 95,
+"th": 22,
+"x0": 44,
+"foot": [
+138.95,
+296.8
+],
+"maxLift": 42.8,
+"set": "fizz",
+"clip": "cheer"
+},
+"fizz_panic": {
+"frames": 162,
+"cols": 20,
+"tw": 98,
+"th": 22,
+"x0": 56,
+"foot": [
+152.95,
+273.0
+],
+"maxLift": 1.0,
+"set": "fizz",
+"clip": "panic"
+},
+"fizz_miss": {
+"frames": 130,
+"cols": 20,
+"tw": 102,
+"th": 22,
+"x0": 16,
+"foot": [
+117.95,
+267.4
+],
+"maxLift": 0.4,
+"set": "fizz",
+"clip": "miss"
+},
+"fizz_barf": {
+"frames": 115,
+"cols": 14,
+"tw": 140,
+"th": 22,
+"x0": 0,
+"foot": [
+180.95,
+260.4
+],
+"maxLift": 1.4,
+"set": "fizzdeliv",
+"clip": "barf"
+},
+"fizz_barf2": {
+"frames": 105,
+"cols": 11,
+"tw": 175,
+"th": 22,
+"x0": 0,
+"foot": [
+243.25,
+275.8
+],
+"maxLift": 0.8,
+"set": "fizzdeliv",
+"clip": "barf2"
+},
+"fizz_hiccup": {
+"frames": 109,
+"cols": 22,
+"tw": 93,
+"th": 22,
+"x0": 67,
+"foot": [
+160.65,
+289.8
+],
+"maxLift": 6.8,
+"set": "fizzdeliv",
+"clip": "hiccup"
+},
+"fizz_poop": {
+"frames": 121,
+"cols": 14,
+"tw": 146,
+"th": 22,
+"x0": 30,
+"foot": [
+159.25,
+288.4
+],
+"maxLift": 26.4,
+"set": "fizzdeliv",
+"clip": "poop"
+},
+"fizz_poop2": {
+"frames": 110,
+"cols": 15,
+"tw": 135,
+"th": 22,
+"x0": 26,
+"foot": [
+136.85,
+305.2
+],
+"maxLift": 33.2,
+"set": "fizzdeliv",
+"clip": "poop2"
+},
+"fizz_bigbarf": {
+"frames": 102,
+"cols": 12,
+"tw": 163,
+"th": 22,
+"x0": 59,
+"foot": [
+220.85,
+310.8
+],
+"maxLift": 2.8,
+"set": "fizzdeliv",
+"clip": "bigbarf"
+},
+"still_pop_idle": {
+"frames": 1,
+"cols": 1,
+"tw": 91,
+"th": 22,
+"x0": 28,
+"foot": [
+119.0,
+241
+],
+"maxLift": 0.0
+},
+"still_pop_work": {
+"frames": 1,
+"cols": 1,
+"tw": 124,
+"th": 22,
+"x0": 0,
+"foot": [
+124.0,
+249
+],
+"maxLift": 0.0
+},
+"still_pop_fire": {
+"frames": 1,
+"cols": 1,
+"tw": 85,
+"th": 22,
+"x0": 70,
+"foot": [
+130.5,
+252
+],
+"maxLift": 0.0
+},
+"still_pop_cheer": {
+"frames": 1,
+"cols": 1,
+"tw": 110,
+"th": 22,
+"x0": 20,
+"foot": [
+130.0,
+241
+],
+"maxLift": 0.0
+},
+"still_pop_panic": {
+"frames": 1,
+"cols": 1,
+"tw": 97,
+"th": 22,
+"x0": 13,
+"foot": [
+109.5,
+254
+],
+"maxLift": 0.0
+},
+"still_pop_react": {
+"frames": 1,
+"cols": 1,
+"tw": 91,
+"th": 22,
+"x0": 27,
+"foot": [
+128.5,
+267
+],
+"maxLift": 0.0
+},
+"still_pop_win": {
+"frames": 1,
+"cols": 1,
+"tw": 53,
+"th": 22,
+"x0": 59,
+"foot": [
+130.0,
+269
+],
+"maxLift": 0.0
+},
+"still_pop_lose": {
+"frames": 1,
+"cols": 1,
+"tw": 135,
+"th": 22,
+"x0": 0,
+"foot": [
+134.5,
+171
+],
+"maxLift": 0.0
+},
+"still_fizz_idle": {
+"frames": 1,
+"cols": 1,
+"tw": 87,
+"th": 22,
+"x0": 0,
+"foot": [
+87.0,
+238
+],
+"maxLift": 0.0
+},
+"still_fizz_work": {
+"frames": 1,
+"cols": 1,
+"tw": 84,
+"th": 22,
+"x0": 0,
+"foot": [
+104.5,
+240
+],
+"maxLift": 0.0
+},
+"still_fizz_fire": {
+"frames": 1,
+"cols": 1,
+"tw": 90,
+"th": 22,
+"x0": 12,
+"foot": [
+101.0,
+235
+],
+"maxLift": 0.0
+},
+"still_fizz_cheer": {
+"frames": 1,
+"cols": 1,
+"tw": 112,
+"th": 22,
+"x0": 26,
+"foot": [
+138.0,
+239
+],
+"maxLift": 0.0
+},
+"still_fizz_panic": {
+"frames": 1,
+"cols": 1,
+"tw": 90,
+"th": 22,
+"x0": 12,
+"foot": [
+102.0,
+251
+],
+"maxLift": 0.0
+},
+"still_fizz_react": {
+"frames": 1,
+"cols": 1,
+"tw": 90,
+"th": 22,
+"x0": 5,
+"foot": [
+99.0,
+244
+],
+"maxLift": 0.0
+},
+"still_fizz_win": {
+"frames": 1,
+"cols": 1,
+"tw": 90,
+"th": 22,
+"x0": 0,
+"foot": [
+89.5,
+263
+],
+"maxLift": 0.0
+},
+"still_fizz_lose": {
+"frames": 1,
+"cols": 1,
+"tw": 107,
+"th": 22,
+"x0": 60,
+"foot": [
+137.0,
+193
+],
+"maxLift": 0.0
+},
+"cannon": {
+"frames": 1,
+"cols": 1,
+"tw": 141,
+"th": 22,
+"x0": 44,
+"foot": [
+186.5,
+326
+],
+"maxLift": 2.0
+},
+"_": {
+"hh": 22,
+"note": "tile = half size; see tools/shadows.py"
+}
+}

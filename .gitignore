@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+# local art tools and notes stay off the public repo
+tools/
+BUILD-LOG.md

@@ -1,0 +1,748 @@
+{
+ "ball_splat_land": {
+  "files": [
+   "ball_splat_land.mp3"
+  ],
+  "durations": [
+   1.0
+  ],
+  "loop": false,
+  "plays_when": "The delivered next ball lands wet"
+ },
+ "bounce": {
+  "files": [
+   "bounce.mp3"
+  ],
+  "durations": [
+   0.15
+  ],
+  "loop": false,
+  "plays_when": "Wall bounce"
+ },
+ "combo_reset": {
+  "files": [
+   "combo_reset.mp3"
+  ],
+  "durations": [
+   0.498
+  ],
+  "loop": false,
+  "plays_when": "Multiplier resets"
+ },
+ "combo_up": {
+  "files": [
+   "combo_up_1.mp3",
+   "combo_up_2.mp3",
+   "combo_up_3.mp3",
+   "combo_up_4.mp3"
+  ],
+  "durations": [
+   0.277,
+   0.282,
+   0.299,
+   0.299
+  ],
+  "loop": false,
+  "plays_when": "Multiplier x2, x3, x4, x5"
+ },
+ "danger_loop": {
+  "files": [
+   "danger_loop.mp3"
+  ],
+  "durations": [
+   4.0
+  ],
+  "loop": true,
+  "plays_when": "While bubbles are within 2 rows of the line"
+ },
+ "drop_fall": {
+  "files": [
+   "drop_fall.mp3"
+  ],
+  "durations": [
+   0.48
+  ],
+  "loop": false,
+  "plays_when": "Orphans drop"
+ },
+ "fizz_cheer": {
+  "files": [
+   "fizz_cheer.mp3"
+  ],
+  "durations": [
+   0.789
+  ],
+  "loop": false,
+  "plays_when": "Fizz's cheer clip"
+ },
+ "fizz_hiccup": {
+  "files": [
+   "fizz_hiccup.mp3"
+  ],
+  "durations": [
+   2.0
+  ],
+  "loop": false,
+  "plays_when": "Fizz hiccups the next ball (big pop at 1.2 s)"
+ },
+ "fizz_megabarf": {
+  "files": [
+   "fizz_megabarf.mp3"
+  ],
+  "durations": [
+   2.0
+  ],
+  "loop": false,
+  "plays_when": "Fizz's big projectile barf, always during Frenzy (peak 1.4 s)"
+ },
+ "fizz_miss": {
+  "files": [
+   "fizz_miss.mp3"
+  ],
+  "durations": [
+   0.541
+  ],
+  "loop": false,
+  "plays_when": "Fizz's miss clip"
+ },
+ "fizz_panic": {
+  "files": [
+   "fizz_panic.mp3"
+  ],
+  "durations": [
+   1.0
+  ],
+  "loop": false,
+  "plays_when": "Fizz's panic clip"
+ },
+ "fizz_plop": {
+  "files": [
+   "fizz_plop_1.mp3",
+   "fizz_plop_2.mp3",
+   "fizz_plop_3.mp3",
+   "fizz_plop_4.mp3"
+  ],
+  "durations": [
+   0.644,
+   1.147,
+   0.882,
+   1.077
+  ],
+  "loop": false,
+  "plays_when": "The ball comes out the back (poop, poop2), exactly at the release"
+ },
+ "fizz_relief": {
+  "files": [
+   "fizz_relief_1.mp3",
+   "fizz_relief_2.mp3"
+  ],
+  "durations": [
+   1.337,
+   1.362
+  ],
+  "loop": false,
+  "plays_when": "0.6 s after the plop (not when the player fired early)"
+ },
+ "fizz_retch": {
+  "files": [
+   "fizz_retch_1.mp3",
+   "fizz_retch_2.mp3",
+   "fizz_retch_3.mp3"
+  ],
+  "durations": [
+   1.801,
+   1.841,
+   1.896
+  ],
+  "loop": false,
+  "plays_when": "Build-up of the vomit deliveries (barf, barf2, big barf): from the clip start, cut at the release or when the player fires early"
+ },
+ "fizz_strain": {
+  "files": [
+   "fizz_strain_1.mp3",
+   "fizz_strain_2.mp3",
+   "fizz_strain_3.mp3"
+  ],
+  "durations": [
+   1.885,
+   1.921,
+   1.941
+  ],
+  "loop": false,
+  "plays_when": "Build-up of the egg deliveries (poop, poop2): from the clip start, cut at the release or when the player fires early"
+ },
+ "fizz_vomit": {
+  "files": [
+   "fizz_vomit_1.mp3",
+   "fizz_vomit_2.mp3",
+   "fizz_vomit_3.mp3",
+   "fizz_vomit_4.mp3"
+  ],
+  "durations": [
+   1.108,
+   0.938,
+   1.6,
+   1.132
+  ],
+  "loop": false,
+  "plays_when": "The ball comes out of Fizz's mouth (barf, barf2, big barf), exactly at the release"
+ },
+ "frenzy_blast": {
+  "files": [
+   "frenzy_blast.mp3"
+  ],
+  "durations": [
+   0.499
+  ],
+  "loop": false,
+  "plays_when": "Each Frenzy shot lands"
+ },
+ "frenzy_end": {
+  "files": [
+   "frenzy_end.mp3"
+  ],
+  "durations": [
+   0.8
+  ],
+  "loop": false,
+  "plays_when": "Frenzy ends"
+ },
+ "frenzy_start": {
+  "files": [
+   "frenzy_start.mp3"
+  ],
+  "durations": [
+   1.2
+  ],
+  "loop": false,
+  "plays_when": "Frenzy begins"
+ },
+ "item_free": {
+  "files": [
+   "item_free.mp3"
+  ],
+  "durations": [
+   0.479
+  ],
+  "loop": false,
+  "plays_when": "An item escapes a clear bubble"
+ },
+ "launch": {
+  "files": [
+   "launch_1.mp3",
+   "launch_2.mp3"
+  ],
+  "durations": [
+   0.399,
+   0.398
+  ],
+  "loop": false,
+  "plays_when": "Every shot"
+ },
+ "load": {
+  "files": [
+   "load.mp3"
+  ],
+  "durations": [
+   0.232
+  ],
+  "loop": false,
+  "plays_when": "Next ball rolls into the cannon"
+ },
+ "lose": {
+  "files": [
+   "lose.mp3"
+  ],
+  "durations": [
+   1.988
+  ],
+  "loop": false,
+  "plays_when": "Bubbles cross the line"
+ },
+ "music_danger": {
+  "files": [
+   "music_danger.mp3"
+  ],
+  "durations": [
+   14.44
+  ],
+  "loop": true,
+  "plays_when": "Layer fades in while bubbles are near the line"
+ },
+ "music_frenzy": {
+  "files": [
+   "music_frenzy.mp3"
+  ],
+  "durations": [
+   15.2
+  ],
+  "loop": true,
+  "plays_when": "Replaces the main loop during Frenzy (manic carnival version)"
+ },
+ "music_main": {
+  "files": [
+   "music_main.mp3"
+  ],
+  "durations": [
+   60.04
+  ],
+  "loop": true,
+  "plays_when": "Always playing, looped (gothic-whimsy waltz, D minor, about 150 BPM in 3/4)"
+ },
+ "pause": {
+  "files": [
+   "pause.mp3"
+  ],
+  "durations": [
+   0.4
+  ],
+  "loop": false,
+  "plays_when": "Pause / resume"
+ },
+ "pop_bored": {
+  "files": [
+   "pop_bored.mp3"
+  ],
+  "durations": [
+   1.5
+  ],
+  "loop": false,
+  "plays_when": "Pop's bored clip"
+ },
+ "pop_cheer": {
+  "files": [
+   "pop_cheer.mp3"
+  ],
+  "durations": [
+   0.799
+  ],
+  "loop": false,
+  "plays_when": "Pop's cheer clip"
+ },
+ "pop_glitter": {
+  "files": [
+   "pop_glitter.mp3"
+  ],
+  "durations": [
+   0.382
+  ],
+  "loop": false,
+  "plays_when": "Glitter pops (5+ and Frenzy)"
+ },
+ "pop_melt": {
+  "files": [
+   "pop_melt.mp3"
+  ],
+  "durations": [
+   1.999
+  ],
+  "loop": false,
+  "plays_when": "Pop's lose clip"
+ },
+ "pop_miss": {
+  "files": [
+   "pop_miss.mp3"
+  ],
+  "durations": [
+   0.683
+  ],
+  "loop": false,
+  "plays_when": "Pop's miss clip"
+ },
+ "pop_panic": {
+  "files": [
+   "pop_panic.mp3"
+  ],
+  "durations": [
+   0.995
+  ],
+  "loop": false,
+  "plays_when": "Pop's panic clip"
+ },
+ "pop_sprinkle": {
+  "files": [
+   "pop_sprinkle.mp3"
+  ],
+  "durations": [
+   0.224
+  ],
+  "loop": false,
+  "plays_when": "Clear bubbles and dropped bubbles"
+ },
+ "pop_wet": {
+  "files": [
+   "pop_wet_1.mp3",
+   "pop_wet_2.mp3",
+   "pop_wet_3.mp3"
+  ],
+  "durations": [
+   0.221,
+   0.298,
+   0.27
+  ],
+  "loop": false,
+  "plays_when": "Each popped ball (paint and ooze pops), staggered"
+ },
+ "row_push": {
+  "files": [
+   "row_push.mp3"
+  ],
+  "durations": [
+   0.62
+  ],
+  "loop": false,
+  "plays_when": "A new row pushes in"
+ },
+ "row_warn": {
+  "files": [
+   "row_warn.mp3"
+  ],
+  "durations": [
+   0.284
+  ],
+  "loop": false,
+  "plays_when": "\"DROP IN 2\" and \"DROP IN 1\""
+ },
+ "scn_geyser": {
+  "files": [
+   "scn_geyser.mp3"
+  ],
+  "durations": [
+   1.5
+  ],
+  "loop": false,
+  "plays_when": "Sprinkler geyser (take 2), fountain (take 5)"
+ },
+ "scn_gnome_burp": {
+  "files": [
+   "scn_gnome_burp.mp3"
+  ],
+  "durations": [
+   1.778
+  ],
+  "loop": false,
+  "plays_when": "Gnome bottle and burp (take 3)"
+ },
+ "scn_gnome_jump": {
+  "files": [
+   "scn_gnome_jump.mp3"
+  ],
+  "durations": [
+   1.0
+  ],
+  "loop": false,
+  "plays_when": "Gnomes jump (take 2)"
+ },
+ "scn_gnome_moon": {
+  "files": [
+   "scn_gnome_moon.mp3"
+  ],
+  "durations": [
+   1.993
+  ],
+  "loop": false,
+  "plays_when": "Gnome moons the player (take 3)"
+ },
+ "scn_gnome_panic": {
+  "files": [
+   "scn_gnome_panic.mp3"
+  ],
+  "durations": [
+   2.0
+  ],
+  "loop": false,
+  "plays_when": "Gnomes panic (take 4)"
+ },
+ "scn_gnome_party": {
+  "files": [
+   "scn_gnome_party.mp3"
+  ],
+  "durations": [
+   1.998
+  ],
+  "loop": false,
+  "plays_when": "Gnomes dance (take 5)"
+ },
+ "scn_hose_bulge": {
+  "files": [
+   "scn_hose_bulge.mp3"
+  ],
+  "durations": [
+   0.995
+  ],
+  "loop": false,
+  "plays_when": "Hose bulge (take 1)"
+ },
+ "scn_mailbox_chatter": {
+  "files": [
+   "scn_mailbox_chatter.mp3"
+  ],
+  "durations": [
+   1.477
+  ],
+  "loop": false,
+  "plays_when": "Mailbox chatter (take 4)"
+ },
+ "scn_mailbox_chomp": {
+  "files": [
+   "scn_mailbox_chomp.mp3"
+  ],
+  "durations": [
+   1.178
+  ],
+  "loop": false,
+  "plays_when": "Mailbox chomp (take 2)"
+ },
+ "scn_mailbox_gag": {
+  "files": [
+   "scn_mailbox_gag.mp3"
+  ],
+  "durations": [
+   1.525
+  ],
+  "loop": false,
+  "plays_when": "Mailbox gag (take 3)"
+ },
+ "scn_mailbox_headbang": {
+  "files": [
+   "scn_mailbox_headbang.mp3"
+  ],
+  "durations": [
+   1.9
+  ],
+  "loop": false,
+  "plays_when": "Mailbox head-bang (take 5)"
+ },
+ "scn_moon_blink": {
+  "files": [
+   "scn_moon_blink.mp3"
+  ],
+  "durations": [
+   0.492
+  ],
+  "loop": false,
+  "plays_when": "Moon glance and blink (take 1)"
+ },
+ "scn_moon_gross": {
+  "files": [
+   "scn_moon_gross.mp3"
+  ],
+  "durations": [
+   1.499
+  ],
+  "loop": false,
+  "plays_when": "Moon bloodshot eye roll (take 3)"
+ },
+ "scn_moon_panic": {
+  "files": [
+   "scn_moon_panic.mp3"
+  ],
+  "durations": [
+   1.167
+  ],
+  "loop": false,
+  "plays_when": "Moon panic (take 4)"
+ },
+ "scn_moon_shock": {
+  "files": [
+   "scn_moon_shock.mp3"
+  ],
+  "durations": [
+   0.8
+  ],
+  "loop": false,
+  "plays_when": "Moon shock (take 2)"
+ },
+ "scn_moon_slot": {
+  "files": [
+   "scn_moon_slot.mp3"
+  ],
+  "durations": [
+   1.995
+  ],
+  "loop": false,
+  "plays_when": "Moon slot-machine wink (take 5)"
+ },
+ "scn_ooze_drip": {
+  "files": [
+   "scn_ooze_drip.mp3"
+  ],
+  "durations": [
+   0.743
+  ],
+  "loop": false,
+  "plays_when": "Ooze drip (take 1)"
+ },
+ "scn_ooze_wobble": {
+  "files": [
+   "scn_ooze_wobble.mp3"
+  ],
+  "durations": [
+   0.783
+  ],
+  "loop": false,
+  "plays_when": "Ooze wobble (take 2), ooze bounce (take 5)"
+ },
+ "scn_pipe_leak": {
+  "files": [
+   "scn_pipe_leak.mp3"
+  ],
+  "durations": [
+   1.0
+  ],
+  "loop": false,
+  "plays_when": "Pipe leak (take 3)"
+ },
+ "scn_pipe_rattle": {
+  "files": [
+   "scn_pipe_rattle.mp3"
+  ],
+  "durations": [
+   0.985
+  ],
+  "loop": false,
+  "plays_when": "Gauge pipe rattle (take 2)"
+ },
+ "scn_sprinkler": {
+  "files": [
+   "scn_sprinkler.mp3"
+  ],
+  "durations": [
+   3.0
+  ],
+  "loop": true,
+  "plays_when": "Sprinkler ambient (take 1)"
+ },
+ "scn_sputter": {
+  "files": [
+   "scn_sputter.mp3"
+  ],
+  "durations": [
+   1.198
+  ],
+  "loop": false,
+  "plays_when": "Sprinkler sputter (take 4)"
+ },
+ "scn_tube_idle": {
+  "files": [
+   "scn_tube_idle.mp3"
+  ],
+  "durations": [
+   4.0
+  ],
+  "loop": true,
+  "plays_when": "Ooze tube idle (take 6)"
+ },
+ "scn_tube_surge": {
+  "files": [
+   "scn_tube_surge.mp3"
+  ],
+  "durations": [
+   1.8
+  ],
+  "loop": false,
+  "plays_when": "Ooze tube surge (take 7)"
+ },
+ "scn_window_blink": {
+  "files": [
+   "scn_window_blink.mp3"
+  ],
+  "durations": [
+   0.398
+  ],
+  "loop": false,
+  "plays_when": "Window eyes blink (take 1), wide eyes (take 4)"
+ },
+ "scn_window_disco": {
+  "files": [
+   "scn_window_disco.mp3"
+  ],
+  "durations": [
+   1.987
+  ],
+  "loop": false,
+  "plays_when": "Disco windows (take 5)"
+ },
+ "scn_zap": {
+  "files": [
+   "scn_zap.mp3"
+  ],
+  "durations": [
+   0.583
+  ],
+  "loop": false,
+  "plays_when": "Pole box zap (take 4)"
+ },
+ "stick": {
+  "files": [
+   "stick_1.mp3",
+   "stick_2.mp3"
+  ],
+  "durations": [
+   0.2,
+   0.143
+  ],
+  "loop": false,
+  "plays_when": "Shot lands without a match"
+ },
+ "sting_lose": {
+  "files": [
+   "sting_lose.mp3"
+  ],
+  "durations": [
+   5.093
+  ],
+  "loop": false,
+  "plays_when": "Lose stinger"
+ },
+ "sting_title": {
+  "files": [
+   "sting_title.mp3"
+  ],
+  "durations": [
+   7.5
+  ],
+  "loop": false,
+  "plays_when": "Title screen stinger"
+ },
+ "sting_win": {
+  "files": [
+   "sting_win.mp3"
+  ],
+  "durations": [
+   4.076
+  ],
+  "loop": false,
+  "plays_when": "Stage-clear stinger"
+ },
+ "swap": {
+  "files": [
+   "swap.mp3"
+  ],
+  "durations": [
+   0.189
+  ],
+  "loop": false,
+  "plays_when": "Swap"
+ },
+ "ui_click": {
+  "files": [
+   "ui_click.mp3"
+  ],
+  "durations": [
+   0.098
+  ],
+  "loop": false,
+  "plays_when": "Buttons"
+ },
+ "win": {
+  "files": [
+   "win.mp3"
+  ],
+  "durations": [
+   2.483
+  ],
+  "loop": false,
+  "plays_when": "Stage clear"
+ }
+}

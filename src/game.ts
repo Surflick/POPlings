@@ -75,6 +75,18 @@ export interface StageDef {
   /** chance per dealt ball of a CHAMELEON ball (after the first CHAM_SAFE_DEALS deals, CHAM_GAP apart) */
   cham: number;
 }
+/** Difficulty (chosen on the level picker or in settings, src/ui/progress.ts): scales each stage's rules. NORMAL is the tuned game. */
+export type Difficulty = 'easy' | 'normal' | 'hard';
+export const DIFFICULTIES: Difficulty[] = ['easy', 'normal', 'hard'];
+export const DIFF: Record<Difficulty, { secs: number; reserve: number; press: number; cham: number; stuffed: number; newColor: boolean; colors: number }> = {
+  easy: { secs: 1.8, reserve: -3, press: 3, cham: 0, stuffed: 1.8, newColor: false, colors: -1 },   // one colour fewer, much more time per row, fewer rows, no chameleons, no colour joining, more power-ups
+  normal: { secs: 1, reserve: 0, press: 0, cham: 1, stuffed: 1, newColor: true, colors: 0 },
+  hard: { secs: 0.75, reserve: 2, press: -1, cham: 1.6, stuffed: 0.75, newColor: true, colors: 0 },
+};
+export function stageDef(stage: number, d: Difficulty = 'normal'): StageDef {
+  const b = STAGES[stage % STAGES.length], k = DIFF[d];
+  return { ...b, colors: Math.max(4, b.colors + k.colors) as StageDef['colors'], reserve: Math.max(4, b.reserve + k.reserve), pressEvery: Math.max(3, b.pressEvery + k.press), rowSecs: [b.rowSecs[0] * k.secs, b.rowSecs[1] * k.secs], cham: b.cham * k.cham, stuffed: Math.min(0.3, b.stuffed * k.stuffed), newColorAt: k.newColor ? b.newColorAt : -1 };
+}
 export const STAGES: StageDef[] = [ // 0.9g tuning (tools/sim.ts, greedy bot at 1.6..2.2 s a shot): see BUILD-LOG 0.9g (rules)
   { reserve: 12, colors: 4, stuffed: 0.093, pressEvery: 5, rowSecs: [16, 10], newColorAt: 0.6, cham: 0.06 },
   { reserve: 11, colors: 5, stuffed: 0.1, pressEvery: 6, rowSecs: [15, 9.5], newColorAt: 0.75, cham: 0.05 },
@@ -160,6 +172,9 @@ export class Game {
   missStreak = 0;
   /** 0.9g: which rule pushes rows (ROW_MODE; a test may switch one game). */
   mode: 'timer' | 'shots' = ROW_MODE;
+  difficulty: Difficulty = 'normal';
+  /** This stage's rules at the chosen difficulty. */
+  get def(): StageDef { return stageDef(this.stage, this.difficulty); }
   /** Misses in a row that push a row early (0 = never): MISS_PRESS in shots mode, TIMER_MISS_PRESS in timer mode. */
   get missPress() { return this.mode === 'shots' ? MISS_PRESS : TIMER_MISS_PRESS; }
   /** 0.9g timer mode: seconds left on the row clock; at 0 a row is owed (pushDue). Stops while paused, on the menus, in the tutorial (`hold`), during a power show (`lock`) and while FREEZE runs (`freezeT`). */
@@ -221,7 +236,7 @@ export class Game {
   /** Start a stage. `seed` picks the colours, the layout and the whole stream of rows and balls (random unless a test passes one). */
   load(stage: number, seed: number = Math.floor(Math.random() * 2 ** 31)) {
     this.stage = stage % STAGES.length;
-    const def = STAGES[this.stage];
+    const def = this.def;
     this.rand = rng(seed);
     this.palette = pickColors([0, 1, 2, 3, 4, 5, 6, 7], def.colors, this.rand);
     this.layoutIdx = pickLayout(def.colors, this.layoutIdx, this.rand);
@@ -239,7 +254,7 @@ export class Game {
 
   /** A fresh row of bubbles for the top: the stage colours, clumped a little, but never a group of 3+ of one colour (counting the rows already there). */
   private makeRow(cols: number, joins = -1): Cell[] {
-    const def = STAGES[this.stage], pal = this.palette, row: Cell[] = [];
+    const def = this.def, pal = this.palette, row: Cell[] = [];
     // a scratch board as it will look once the row is in: the new row on top, the old rows one lower (Grid.pushRow has already flipped the parity)
     const t = new Grid(); t.flip = this.grid.flip; t.cells = [Array<Cell | null>(COLS).fill(null), ...this.grid.cells.slice(0, MAX_ROWS - 1)];
     for (let c = 0; c < cols; c++) {
@@ -263,7 +278,7 @@ export class Game {
     this.dealt.push(color); if (this.dealt.length > 8) this.dealt.shift();
     const n = this.dealtN++, cell = mk(color);
     // 0.9g: now and then a CHAMELEON ball (never among the first CHAM_SAFE_DEALS of a stage, at least CHAM_GAP deals apart). Its colour then cycles (updateCham).
-    if (n >= CHAM_SAFE_DEALS && n - this.lastCham >= CHAM_GAP && this.rand() < STAGES[this.stage].cham) { this.lastCham = n; cell.cham = this.rand() * 10; }
+    if (n >= CHAM_SAFE_DEALS && n - this.lastCham >= CHAM_GAP && this.rand() < this.def.cham) { this.lastCham = n; cell.cham = this.rand() * 10; }
     return cell;
   }
 
@@ -276,7 +291,7 @@ export class Game {
 
   /** 0.9g timer mode: seconds on the row clock for the next push, from rowSecs[0] (first push) down to rowSecs[1] (last push, the floor). */
   rowInterval() {
-    const d = STAGES[this.stage], pushed = d.reserve - this.reserve, k = Math.min(1, Math.max(0, pushed / Math.max(1, d.reserve - 1)));
+    const d = this.def, pushed = d.reserve - this.reserve, k = Math.min(1, Math.max(0, pushed / Math.max(1, d.reserve - 1)));
     return d.rowSecs[0] + (d.rowSecs[1] - d.rowSecs[0]) * k;
   }
   /** Whole seconds shown on DROP IN (timer mode). */
@@ -291,7 +306,7 @@ export class Game {
   /** Any bubble within LAYOUT.dangerNear rows of the danger line: both characters panic and stay panicking. */
   get danger() { return this.grid.count() > 0 && this.grid.lowestRow() + this.ceilingRows >= DANGER_ROW - LAYOUT.dangerNear; }
   /** Counted shots left before the next row is pushed in (1 = the next shot is the last before it). */
-  get shotsToPush() { return STAGES[this.stage].pressEvery - this.shotsSincePush; } // 'shots' mode only
+  get shotsToPush() { return this.def.pressEvery - this.shotsSincePush; } // 'shots' mode only
   /** True while pops are still bursting or bubbles are still falling; presses wait for this to clear. */
   get resolving() { return this.pops.some((p) => p.t < 0.25) || this.fallers.length > 0 || this.lock > 0 || this.sched.length > 0; }
 
@@ -414,7 +429,7 @@ export class Game {
   pushRow() {
     this.pushDue = false;
     if (this.reserve <= 0) return;
-    const def = STAGES[this.stage], joins = this.newColor < 0 && def.newColorAt >= 0 && def.reserve - this.reserve >= Math.round(def.newColorAt * def.reserve) ? this.pickNewColor() : -1;
+    const def = this.def, joins = this.newColor < 0 && def.newColorAt >= 0 && def.reserve - this.reserve >= Math.round(def.newColorAt * def.reserve) ? this.pickNewColor() : -1;
     if (joins >= 0) this.palette = [...this.palette, joins]; // a new array: render.ts (gooWatchPalette) keys its decoded pop art on g.palette, the single source of truth
     this.reserve--; this.grid.pushRow((cols) => this.makeRow(cols, joins));
     this.rowClock = this.rowInterval(); this.lastTick = 99; // the clock starts over, a little shorter each row
@@ -660,7 +675,7 @@ export class Game {
   private afterShot(wasFrenzy: boolean) {
     this.fixColors();
     if (this.missPushed) this.missPushed = false;
-    else if (this.mode === 'shots' && !wasFrenzy && this.reserve > 0 && ++this.shotsSincePush >= STAGES[this.stage].pressEvery) { this.shotsSincePush = 0; this.pushDue = true; }
+    else if (this.mode === 'shots' && !wasFrenzy && this.reserve > 0 && ++this.shotsSincePush >= this.def.pressEvery) { this.shotsSincePush = 0; this.pushDue = true; }
     if (this.lock > 0) this.sched.push({ t: this.lock + 0.05, fn: () => this.checkEnd() }); else this.checkEnd(); // a power show finishes before the stage can end
   }
 

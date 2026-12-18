@@ -70,14 +70,14 @@ describe('settings', () => {
     expect(loadSettings(mem())).toEqual(DEFAULT_SETTINGS);
     expect(DEFAULT_SETTINGS.tutorialDone).toBe(false);
   });
-  it('round-trips volumes, mute and the tutorial flag', () => {
-    const st = mem(), s = { sfx: 0.25, music: 0, mute: true, tutorialDone: true };
+  it('round-trips volumes, mute, the tutorial flag and the difficulty', () => {
+    const st = mem(), s = { sfx: 0.25, music: 0, mute: true, tutorialDone: true, difficulty: 'hard' as const };
     saveSettings(st, s); expect(st.m.has(SETTINGS_KEY)).toBe(true);
     expect(loadSettings(st)).toEqual(s);
   });
   it('clamps bad values', () => {
-    const st = mem(); st.setItem(SETTINGS_KEY, JSON.stringify({ sfx: 4, music: -1, mute: 'yes', tutorialDone: 1 }));
-    expect(loadSettings(st)).toEqual({ sfx: 1, music: 0, mute: false, tutorialDone: false });
+    const st = mem(); st.setItem(SETTINGS_KEY, JSON.stringify({ sfx: 4, music: -1, mute: 'yes', tutorialDone: 1, difficulty: 'insane' }));
+    expect(loadSettings(st)).toEqual({ sfx: 1, music: 0, mute: false, tutorialDone: false, difficulty: 'normal' });
   });
 });
 

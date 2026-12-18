@@ -2,7 +2,7 @@
 // Everything is drawn from the junkyard sign sprites cut by tools/uikit.py (public/assets/ui: a dark tin board on planks, cream tin plates, bottle caps,
 // a padlock, clay stars and a clay arrow, the POPLINGS title sign) plus the game's own clay glyph text and clay balls. Nothing is a flat web widget:
 // panels hang on chains and swing in, plates are bolted onto the chalkboard at a slight tilt, sliders are rows of clay beads.
-import { Game, STAGES, W, H } from '../game';
+import { Game, STAGES, W, H, DIFFICULTIES } from '../game';
 import { LAYOUT } from '../layout';
 import { WORLDS } from '../worlds';
 import { audio } from '../audio';
@@ -12,7 +12,7 @@ import { powerCaption } from '../powerfx';
 import { ITEM_POWER, POWER_TEXT } from '../logic';
 
 type Screen = 'title' | 'levels' | 'settings' | 'none' | 'pause' | 'clear' | 'fail';
-interface Btn { id: string; x: number; y: number; w: number; h: number; label: string; size?: number; plate?: number; tilt?: number; dim?: boolean; /** not a button: no hover */ still?: boolean }
+interface Btn { id: string; x: number; y: number; w: number; h: number; label: string; size?: number; plate?: number; tilt?: number; dim?: boolean; /** a choice not picked: greyed until hovered */ off?: boolean; /** room kept free at the plate's ends (default 110) */ pad?: number; /** not a button: no hover */ still?: boolean }
 interface Anim { hover: number; press: number; wob: number }
 
 const N = STAGES.length;
@@ -87,7 +87,7 @@ export class Menu {
   // ---- flow
   private open(s: Screen) { this.screen = s; this.openT = 0; this.openedAt = performance.now(); this.starSnd = 0; this.anim.clear(); this.drag = null; }
   startStage(i: number) {
-    this.g.load(Math.max(0, Math.min(N - 1, i))); this.open('none'); this.recorded = false; this.endT = -1; this.result = null;
+    this.g.difficulty = this.settings.difficulty; this.g.load(Math.max(0, Math.min(N - 1, i))); this.open('none'); this.recorded = false; this.endT = -1; this.result = null;
     if (!this.settings.tutorialDone) this.startTutorial();
     this.intro = this.tut ? 9 : 0;
   }
@@ -128,11 +128,13 @@ export class Menu {
   private buttons(): Btn[] {
     const s = this.screen, cx = 959;
     if (s === 'title') return [
-      { id: 'play', x: cx, y: 486, w: 430, h: 124, label: 'PLAY', size: 62, plate: 0, tilt: -0.02 },
-      { id: 'levels', x: cx, y: 604, w: 370, h: 100, label: 'LEVELS', size: 46, plate: 1, tilt: 0.025 },
-      { id: 'settings', x: cx, y: 708, w: 370, h: 100, label: 'SETTINGS', size: 46, plate: 2, tilt: -0.015 },
+      { id: 'play', x: cx, y: 510, w: 430, h: 124, label: 'PLAY', size: 62, plate: 0, tilt: -0.02 },
+      { id: 'settings', x: cx, y: 650, w: 370, h: 100, label: 'SETTINGS', size: 46, plate: 2, tilt: -0.015 },
     ];
-    if (s === 'levels') return [{ id: 'back', x: 722, y: 775, w: 250, h: 92, label: 'BACK', size: 42, plate: 3, tilt: 0.03 }];
+    if (s === 'levels') return [
+      ...DIFFICULTIES.map((d, i) => { const on = this.settings.difficulty === d; return { id: `diff_${d}`, x: 772 + 187 * i, y: 712, w: on ? 196 : 178, h: on ? 88 : 78, label: d.toUpperCase(), size: on ? 38 : 32, plate: on ? 0 : 2, tilt: [0.03, -0.015, 0.025][i], off: !on, pad: 34 }; }),
+      { id: 'back', x: 742, y: 822, w: 230, h: 84, label: 'BACK', size: 40, plate: 2, tilt: 0.03 },
+    ];
     if (s === 'pause') return [
       { id: 'resume', x: cx, y: 335, w: 420, h: 98, label: 'RESUME', size: 48, plate: 0, tilt: -0.015 },
       { id: 'restart', x: cx, y: 440, w: 420, h: 98, label: 'RESTART LEVEL', size: 40, plate: 1, tilt: 0.02 },
@@ -140,9 +142,10 @@ export class Menu {
       { id: 'menu', x: cx, y: 650, w: 420, h: 98, label: 'MAIN MENU', size: 44, plate: 3, tilt: 0.015 },
     ];
     if (s === 'settings') return [
-      { id: 'mute', x: cx, y: 548, w: 360, h: 90, label: this.settings.mute ? 'SOUND: MUTED' : 'SOUND: ON', size: 38, plate: 1, tilt: 0.015 },
-      { id: 'tutorial', x: cx, y: 643, w: 460, h: 90, label: 'REPLAY TUTORIAL', size: 38, plate: 2, tilt: -0.015 },
-      { id: 'back', x: cx, y: 738, w: 280, h: 90, label: 'BACK', size: 42, plate: 3, tilt: 0.02 },
+      { id: 'difficulty', x: cx, y: 545, w: 500, h: 86, label: `DIFFICULTY: ${this.settings.difficulty.toUpperCase()}`, size: 36, plate: 0, tilt: -0.012 },
+      { id: 'mute', x: cx, y: 636, w: 360, h: 86, label: this.settings.mute ? 'SOUND: MUTED' : 'SOUND: ON', size: 38, plate: 1, tilt: 0.015 },
+      { id: 'tutorial', x: cx, y: 727, w: 460, h: 86, label: 'REPLAY TUTORIAL', size: 38, plate: 2, tilt: -0.015 },
+      { id: 'back', x: cx, y: 818, w: 280, h: 86, label: 'BACK', size: 42, plate: 3, tilt: 0.02 },
     ];
     if (s === 'clear') {
       const last = (this.result?.stage ?? 0) >= N - 1;
@@ -229,7 +232,9 @@ export class Menu {
     this.press(id);
     const g = this.g;
     switch (id) {
-      case 'play': this.startStage(P.continueStage(this.progress)); break;
+      case 'play': this.open('levels'); break;
+      case 'difficulty': { const d = DIFFICULTIES; this.settings.difficulty = d[(d.indexOf(this.settings.difficulty) + 1) % d.length]; this.saveSettings(); break; }
+      case 'diff_easy': case 'diff_normal': case 'diff_hard': this.settings.difficulty = id.slice(5) as P.Settings['difficulty']; this.saveSettings(); break;
       case 'levels': if (this.screen === 'title') this.open('levels'); else this.toTitle(true); break;
       case 'settings': this.back = this.screen; this.open('settings'); break;
       case 'back': if (this.screen === 'settings') this.open(this.back); else this.open('title'); break;
@@ -271,10 +276,10 @@ export class Menu {
     const pim = ui[`plate${(b.plate ?? 0) + 1}`];
     ctx.save(); ctx.globalAlpha = 0.45; ctx.translate(5, 9); // its shadow on whatever is behind (0.9g perf: blurred once, cached)
     if (pim) softShadow(ctx, `plate${b.plate ?? 0}`, -b.w / 2, -b.h / 2, b.w, b.h, 6, (g, w, h) => nine(g, pim, PLATE_INS, 0, 0, w, h, 0.62)); ctx.restore();
-    if (a.hover > 0.02 || b.dim) ctx.filter = b.dim ? 'grayscale(0.8) brightness(0.6)' : `brightness(${1 + 0.16 * a.hover}) saturate(${1 + 0.2 * a.hover})`;
+    if (a.hover > 0.02 || b.dim || b.off) ctx.filter = b.dim ? 'grayscale(0.8) brightness(0.6)' : b.off ? `grayscale(${0.85 * (1 - a.hover)}) brightness(${0.5 + 0.5 * a.hover})` : `brightness(${1 + 0.16 * a.hover}) saturate(${1 + 0.2 * a.hover})`;
     nine(ctx, ui[`plate${(b.plate ?? 0) + 1}`], PLATE_INS, -b.w / 2, -b.h / 2, b.w, b.h, 0.62);
     ctx.filter = 'none';
-    fitText(ctx, b.label, 0, 2, b.size ?? 44, b.w - 110, a.hover > 0.5 ? '#6e2414' : '#33281f', '#cbbd9b');
+    fitText(ctx, b.label, 0, 2, b.size ?? 44, b.w - (b.pad ?? 110), a.hover > 0.5 ? '#6e2414' : '#33281f', '#cbbd9b');
     ctx.restore();
   }
   private dim(ctx: CanvasRenderingContext2D, a: number) { ctx.fillStyle = `rgba(10,6,16,${a})`; ctx.fillRect(0, 0, W, H); }
@@ -291,8 +296,6 @@ export class Menu {
       ctx.drawImage(im, -w / 2, 0, w, h); ctx.restore();
     }
     for (const b of this.buttons()) this.plate(ctx, b);
-    const st = P.continueStage(this.progress);
-    if (st > 0) text(ctx, `STAGE ${st + 1}`, 959 + 175, 486 + 52, 28, '#ffe14a', '#1a0f14', 'center', 0.07);
   }
 
   private drawLevels(ctx: CanvasRenderingContext2D) {
@@ -303,7 +306,7 @@ export class Menu {
     ctx.beginPath(); caps.forEach((c, i) => { if (!i) ctx.moveTo(c.x, c.y); else { const p = caps[i - 1]; ctx.quadraticCurveTo((p.x + c.x) / 2 + (i % 2 ? 0 : 30), (p.y + c.y) / 2 + 40, c.x, c.y); } }); ctx.stroke(); ctx.restore();
     // header plate: the level under the mouse
     const hov = caps.find((c) => (c.x - this.mx) ** 2 + (c.y - this.my) ** 2 < c.r ** 2);
-    this.plate(ctx, { id: 'hdr', x: 959, y: 150, w: 660, h: 104, label: hov ? `${hov.i + 1}. ${WORLDS[hov.i].name}` : 'PICK YOUR POISON', size: hov ? 34 : 44, plate: 0, tilt: -0.012, still: true });
+    this.plate(ctx, { id: 'hdr', x: 959, y: 150, w: 660, h: 104, label: hov ? (P.isUnlocked(this.progress, hov.i) ? `${hov.i + 1}. ${WORLDS[hov.i].name}` : `LEVEL ${hov.i + 1} - LOCKED`) : 'PICK YOUR POISON', size: hov ? 34 : 44, plate: 0, tilt: -0.012, still: true });
     const capImg = ['cap_red', 'cap_cream', 'cap_blue'];
     for (const c of caps) {
       const open = P.isUnlocked(this.progress, c.i), a = this.an(`cap${c.i}`), over = (c.x - this.mx) ** 2 + (c.y - this.my) ** 2 < c.r ** 2;
@@ -313,17 +316,17 @@ export class Menu {
       ctx.save(); ctx.translate(c.x, c.y);
       ctx.save(); ctx.globalAlpha = 0.5; if (im) softShadow(ctx, capImg[c.i % 3], -d / 2 + 5, -d / 2 + 9, d, d, 6, (g, bw, bh) => g.drawImage(im, 0, 0, bw, bh), 2 * c.r, 2 * c.r); ctx.restore(); // 0.9g perf: blurred once
       ctx.rotate(rot);
-      if (!open) ctx.filter = 'grayscale(0.85) brightness(0.55)'; else if (a.hover > 0.02) ctx.filter = `brightness(${1 + 0.15 * a.hover})`;
+      if (!open) { ctx.filter = 'grayscale(0.9) brightness(0.7)'; ctx.globalAlpha = 0.38; } else if (a.hover > 0.02) ctx.filter = `brightness(${1 + 0.15 * a.hover})`;
       if (im) ctx.drawImage(im, -d / 2, -d / 2, d, d);
-      ctx.filter = 'none';
+      ctx.filter = 'none'; ctx.globalAlpha = 1;
+      if (!open) { ctx.rotate(-rot * 0.5); text(ctx, '?', 0, 4, 66 * (1 + 0.1 * a.wob), '#ffd23a', '#1a0f14', 'center', 0.07); ctx.restore(); continue; }
       const cream = c.i % 3 === 1;
       text(ctx, String(c.i + 1), 0, 2, (c.i > 8 ? 42 : 50) * (1 + 0.07 * a.hover), open ? (cream ? '#3a2c24' : '#fff6e0') : '#9a9288', cream ? '#c9b994' : '#20140f', 'center', open && !cream ? 0.05 : 0);
       ctx.restore();
-      if (!open) { const pl = ui.padlock; if (pl) { ctx.save(); ctx.translate(c.x + 32, c.y + 28); ctx.rotate(0.14 + Math.sin(this.t * 22) * 0.08 * a.wob); ctx.drawImage(pl, -22, -32, 44, 64); ctx.restore(); } continue; }
       const got = this.progress.stars[c.i];
       if (!got) { text(ctx, 'NEW!', c.x, c.y + c.r + 18, 26, '#ffe14a', '#140c10', 'center', 0.08); continue; }
       for (let k = 0; k < 3; k++) { const si = ui[k < got ? (k === 1 ? 'star2' : 'star') : 'star_grey']; if (si) ctx.drawImage(si, c.x - 45 + k * 30, c.y + c.r + (k === 1 ? 4 : 0), 30, 29); }
-      if (over) text(ctx, `BEST ${this.progress.best[c.i].toLocaleString('en-US')}`, 1040, 775, 36, '#f4ead2', '#140c10', 'center', 0.08);
+      if (over) text(ctx, `BEST ${this.progress.best[c.i].toLocaleString('en-US')}`, 1080, 822, 34, '#f4ead2', '#140c10', 'center', 0.08);
     }
     for (const b of this.buttons()) this.plate(ctx, b);
   }

@@ -1,6 +1,7 @@
 // Build 0.9f: level progress and player settings, persisted in localStorage. Pure functions (a storage object is passed in), so tests can run them without a browser.
 
 /** The two keys: progress (unlocks, best scores, stars) and settings (volumes, mute, tutorial seen). */
+import { DIFFICULTIES, type Difficulty } from '../game';
 export const PROGRESS_KEY = 'poplings.progress', SETTINGS_KEY = 'poplings.settings';
 export type Store = Pick<Storage, 'getItem' | 'setItem'>;
 
@@ -66,13 +67,16 @@ export interface Settings {
   mute: boolean;
   /** The first-play tutorial has been seen (or skipped). "Replay tutorial" clears it. */
   tutorialDone: boolean;
+  /** EASY / NORMAL / HARD (src/game.ts DIFF), picked on the level picker or in settings. */
+  difficulty: Difficulty;
 }
-export const DEFAULT_SETTINGS: Settings = { sfx: 0.9, music: 0.7, mute: false, tutorialDone: false };
+export const DEFAULT_SETTINGS: Settings = { sfx: 0.9, music: 0.7, mute: false, tutorialDone: false, difficulty: 'normal' };
 export function loadSettings(store: Store | null): Settings {
   const r = read(store, SETTINGS_KEY), s = { ...DEFAULT_SETTINGS };
   if (!r || typeof r !== 'object') return s;
   s.sfx = num(r.sfx, 0, 1, s.sfx); s.music = num(r.music, 0, 1, s.music);
   s.mute = r.mute === true; s.tutorialDone = r.tutorialDone === true;
+  if (DIFFICULTIES.includes(r.difficulty)) s.difficulty = r.difficulty;
   return s;
 }
 export const saveSettings = (store: Store | null, s: Settings) => write(store, SETTINGS_KEY, s);

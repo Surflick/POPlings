@@ -133,3 +133,19 @@ describe('0.9g CHAMELEON ball', () => {
     expect(g.chamCycle).toEqual([g.palette[0], g.palette[1]].sort((a, b) => a - b));
   });
 });
+
+import { stageDef, DIFFICULTIES } from './game';
+describe('difficulty', () => {
+  it('normal is the tuned game; easy gives more time and fewer rows, hard less time and more rows', () => {
+    STAGES.forEach((b, i) => {
+      expect(stageDef(i, 'normal')).toEqual(b);
+      const e = stageDef(i, 'easy'), h = stageDef(i, 'hard');
+      expect(e.rowSecs[0]).toBeGreaterThan(b.rowSecs[0]); expect(h.rowSecs[0]).toBeLessThan(b.rowSecs[0]);
+      expect(e.reserve).toBeLessThan(b.reserve); expect(h.reserve).toBeGreaterThan(b.reserve);
+      expect(e.cham).toBe(0); expect(e.colors).toBe(Math.max(4, b.colors - 1)); expect(h.colors).toBe(b.colors);
+    });
+  });
+  it('a loaded stage uses the chosen difficulty', () => {
+    for (const d of DIFFICULTIES) { const g = new Game(); g.difficulty = d; g.load(3, 5); expect(g.reserve).toBe(stageDef(3, d).reserve); expect(g.rowClock).toBeCloseTo(stageDef(3, d).rowSecs[0]); }
+  });
+});

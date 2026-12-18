@@ -10,7 +10,8 @@ export type Store = Pick<Storage, 'getItem' | 'setItem'>;
  * The two numbers are the median and the 90th percentile of the greedy bot's winning scores (tools/sim.ts, STARS=1, 120 stages each, seed 21),
  * rounded to 500: a person who plays like the bot gets 2 stars half the time and 3 stars one time in ten.
  */
-export const STAR_SCORE: [number, number][] = [[25500, 32500], [22000, 29000], [25000, 32500], [24500, 33000], [26500, 36500]]; // 0.9g: re-measured with the row clock (BUILD-LOG 0.9g rules)
+export const STAR_SCORE: [number, number][] = [[25500, 32500], [22000, 29000], [25000, 32500], [24500, 33000], [26500, 36500],
+  [24500, 33500], [25000, 33000], [25500, 35000], [24500, 33500], [28000, 39500], [29000, 38000], [28000, 37000], [26500, 37000], [29000, 38000], [36000, 45500]]; // levels 6-15 (worlds): // 0.9g: re-measured with the row clock (BUILD-LOG 0.9g rules)
 export function starsFor(stage: number, score: number): 1 | 2 | 3 {
   const t = STAR_SCORE[Math.min(stage, STAR_SCORE.length - 1)];
   return score >= t[1] ? 3 : score >= t[0] ? 2 : 1;
@@ -38,6 +39,7 @@ export function loadProgress(store: Store | null, n: number): Progress {
   if (!r || typeof r !== 'object') return p;
   p.unlocked = Math.round(num(r.unlocked, 0, n - 1, 0));
   for (let i = 0; i < n; i++) { p.best[i] = Math.round(num(r.best?.[i], 0, 1e9, 0)); p.stars[i] = Math.round(num(r.stars?.[i], 0, 3, 0)); }
+  while (p.unlocked < n - 1 && p.best[p.unlocked] > 0) p.unlocked++; // beat the last level of an older, shorter game: the next one opens
   return p;
 }
 export const saveProgress = (store: Store | null, p: Progress) => write(store, PROGRESS_KEY, p);

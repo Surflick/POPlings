@@ -54,12 +54,18 @@ export async function prepareFrames(keys: string[]): Promise<void> {
   const worker = async () => { // a few fetches at a time
     while (i < q.length) {
       const c = q[i++];
+      if (c.blob) { if (c.pinned) jobs.push(decode(c)); continue; }
       const r = await fetch(BASE + c.file);
       if (r.ok) { c.blob = await r.blob(); if (c.pinned) jobs.push(decode(c)); }
     }
   };
   await Promise.all(Array.from({ length: 8 }, worker));
   await Promise.all(jobs);
+}
+
+/** Free the decoded pictures of these atlases (a level that was left); prepareFrames brings them back from the kept files. */
+export function releaseFrames(keys: string[]) {
+  for (const k of keys) for (const c of atlases.get(k)?.chunks ?? []) if (c.bmp) { c.bmp.close(); c.bmp = null; frameStats.bytes -= c.bytes; if (c.pinned) frameStats.pinnedBytes -= c.bytes; frameStats.closed++; }
 }
 
 export const hasFrames = (key: string) => atlases.has(key);

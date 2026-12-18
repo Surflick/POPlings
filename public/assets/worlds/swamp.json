@@ -1,0 +1,50 @@
+{
+ "shrooms": {
+  "file": "swamp_shrooms.webp",
+  "x": 40,
+  "y": 685,
+  "w": 404,
+  "h": 355,
+  "frames": 92,
+  "cols": 10,
+  "fw": 404,
+  "fh": 355,
+  "fps": 24
+ },
+ "frog": {
+  "file": "swamp_frog.webp",
+  "x": 1385,
+  "y": 502,
+  "w": 255,
+  "h": 198,
+  "frames": 102,
+  "cols": 16,
+  "fw": 255,
+  "fh": 198,
+  "fps": 24
+ },
+ "mosquito": {
+  "file": "swamp_mosquito.webp",
+  "x": 1572,
+  "y": 682,
+  "w": 257,
+  "h": 283,
+  "frames": 120,
+  "cols": 15,
+  "fw": 257,
+  "fh": 283,
+  "fps": 24
+ },
+ "brain": {
+  "file": "swamp_brain.webp",
+  "x": 1374,
+  "y": 898,
+  "w": 169,
+  "h": 150,
+  "frames": 70,
+  "cols": 24,
+  "fw": 169,
+  "fh": 150,
+  "fps": 24
+ }
+}

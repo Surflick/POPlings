@@ -1,0 +1,50 @@
+{
+ "crowd": {
+  "file": "sewer_crowd.webp",
+  "x": 172,
+  "y": 655,
+  "w": 374,
+  "h": 235,
+  "frames": 118,
+  "cols": 10,
+  "fw": 374,
+  "fh": 235,
+  "fps": 24
+ },
+ "pizza": {
+  "file": "sewer_pizza.webp",
+  "x": 1375,
+  "y": 624,
+  "w": 180,
+  "h": 219,
+  "frames": 118,
+  "cols": 22,
+  "fw": 180,
+  "fh": 219,
+  "fps": 24
+ },
+ "rat": {
+  "file": "sewer_rat.webp",
+  "x": 1617,
+  "y": 576,
+  "w": 291,
+  "h": 179,
+  "frames": 117,
+  "cols": 14,
+  "fw": 291,
+  "fh": 179,
+  "fps": 24
+ },
+ "ball": {
+  "file": "sewer_ball.webp",
+  "x": 1376,
+  "y": 4,
+  "w": 340,
+  "h": 337,
+  "frames": 116,
+  "cols": 12,
+  "fw": 340,
+  "fh": 337,
+  "fps": 24
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "ladies": {
+  "file": "pool_ladies.webp",
+  "x": 4,
+  "y": 695,
+  "w": 435,
+  "h": 279,
+  "frames": 119,
+  "cols": 9,
+  "fw": 435,
+  "fh": 279,
+  "fps": 24
+ },
+ "grandpa": {
+  "file": "pool_grandpa.webp",
+  "x": 1390,
+  "y": 572,
+  "w": 242,
+  "h": 458,
+  "frames": 119,
+  "cols": 16,
+  "fw": 242,
+  "fh": 458,
+  "fps": 24
+ },
+ "bingo": {
+  "file": "pool_bingo.webp",
+  "x": 1633,
+  "y": 446,
+  "w": 275,
+  "h": 206,
+  "frames": 117,
+  "cols": 14,
+  "fw": 275,
+  "fh": 206,
+  "fps": 24
+ },
+ "fountain": {
+  "file": "pool_fountain.webp",
+  "x": 1376,
+  "y": 0,
+  "w": 324,
+  "h": 294,
+  "frames": 112,
+  "cols": 12,
+  "fw": 324,
+  "fh": 294,
+  "fps": 24
+ }
+}

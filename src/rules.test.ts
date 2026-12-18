@@ -16,7 +16,7 @@ function miss(g: Game) {
   }
   throw new Error('no free spot');
 }
-const RESERVES = [12, 11, 13, 12, 14], PRESS = [5, 6, 5, 6, 6]; // 0.9g tuning (tools/sim.ts); PRESS is the shots mode's
+const RESERVES = [12, 11, 13, 12, 14, 12, 13, 14, 13, 15, 14, 15, 14, 15, 18], PRESS = [5, 6, 5, 6, 6, 5, 6, 5, 6, 5, 6, 5, 6, 6, 6]; // 0.9g tuning (tools/sim.ts); PRESS is the shots mode's
 const rowsWithBubbles = (g: Game) => { const s = new Set<number>(); g.grid.each((r) => s.add(r)); return s.size; };
 
 describe('start and reserve', () => {

@@ -1,14 +1,16 @@
 // Drawing only. Everything visible is a clay sprite moved by code, including all text (clay glyph sprites).
+import { WORLDS } from './worlds';
+import { WorldAnim } from './worldanim';
 import { Game, W, H, R, BOARD, PIVOT, MUZZLE, ROW_WARN_SECS, ITEMS, JUNK, COLOR_NAMES, LAUNCH_HOLD, PUDDLE_LIFE, type PopFx } from './game';
 import { GooSim, setGooManifest, drawGooPieces, GOO, type GooManifest } from './goo';
 import { setDeliveryClips, growOf, squashOf } from './delivery';
-import { Patches, type PatchData } from './patches';
+import { Patches, type PatchData, type Perf } from './patches';
 import { IdleGag, syncRate, type GagMeta } from './idlegag'; // 0.9g idle gag (the runaway ball)
 import { LAYOUT } from './layout';
 import { RAINBOW, type Cell } from './logic';
 import { audio, SCENE_SOUND, SCENE_LOOP } from './audio';
 import { loadPowerFx, drawClearBubble, drawRainbowBall, drawPowerShows } from './powerfx'; // 0.9g: clear bubbles and the power-up show
-import { loadFrames, prepareFrames, hasFrames, drawFrame, wantFrames, tickFrames } from './frames'; // 0.9g perf: streamed animation frames
+import { loadFrames, prepareFrames, releaseFrames, hasFrames, drawFrame, wantFrames, tickFrames } from './frames'; // 0.9g perf: streamed animation frames
 
 // Needle hub inside the hud_needle sprite (written by tools/slice.py into assets/manifest.json; this default is used if the file is missing).
 // Everything else on screen (frame, signs, gauge dial, tape) is part of the master picture bg.jpg; its measured numbers are in layout.ts.
@@ -80,7 +82,7 @@ export function gagTick(dt: number, g: Game, menuOpen: boolean) {
     delivering: (!!g.delivery && !g.delivery.done) || !b || !b.landed || b.squash < 1,
     frenzy: g.frenzy > 0 || g.wild > 0, special: !q || q.cham !== undefined || q.color === RAINBOW || q.item >= 0,
     busy: !!g.shot || g.resolving, rowRoom: g.mode === 'timer' && g.reserve > 0 ? (g.pushDue ? 0 : g.rowClock + g.freezeT) : Infinity,
-    sincePress: g.sincePress, blocked: gagBlock.some((z) => !!patches.zones[z]?.playing),
+    sincePress: g.sincePress, blocked: shownWorld === 0 && gagBlock.some((z) => !!patches.zones[z]?.playing),
   });
   const A = anims;
   if (idleGag.stopped) for (const k of ['pop', 'fizz']) { A[k].rate = 1; if (A[k].rest) { A[k].rest = false; A[k].clip = 'idle'; A[k].t = 0; } } // back on idle frame 0 = the take's first / last pose
@@ -374,16 +376,16 @@ function drawSigns(ctx: CanvasRenderingContext2D, g: Game) { // 0.9g perf: the s
   for (const k of ['shots', 'pause'] as const) { const im = img[`sign_${k}`]; if (im) ctx.drawImage(im, LAYOUT.signs[k].x, LAYOUT.signs[k].y); }
   // 0.9f: the ROWS tag (assets/ui/rowstag.png, tools/uikit.py) hangs on a nail in the utility pole right of SHOTS; rows still to come, in white clay in its black box (like the SHOTS digits).
   // It swings when a row drops in.
-  const T = LAYOUT.rowsTag, tag = img.rowstag;
+  const T = LAYOUT.rowsTag, tag = img.rowstag, nx = WORLDS[shownWorld].nailX;
   if (!tag) return;
   const sw = g.sincePress < 2.5 ? 0.16 * Math.exp(-g.sincePress * 2.2) * Math.sin(g.sincePress * 8.5) : 0;
-  ctx.save(); ctx.translate(T.nail.x, T.nail.y); ctx.rotate(T.tilt + sw); ctx.scale(T.scale, T.scale);
+  ctx.save(); ctx.translate(nx, T.nail.y); ctx.rotate(T.tilt + sw); ctx.scale(T.scale, T.scale);
   ctx.drawImage(tag, -T.hook.x, -T.hook.y);
   const n = g.state === 'menu' ? '--' : String(Math.max(0, g.reserve)).padStart(2, '0'), hot = g.state === 'play' && g.reserve <= 2;
   text(ctx, n, T.box.x - T.hook.x, T.box.y - T.hook.y, T.size / T.scale, hot ? '#ff6a4d' : '#ffffff', '#000000');
   ctx.restore();
-  ctx.save(); ctx.fillStyle = '#2a2420'; ctx.beginPath(); ctx.arc(T.nail.x, T.nail.y + 2, 5, 0, Math.PI * 2); ctx.fill(); // the nail head over the chain loop
-  ctx.fillStyle = 'rgba(220,210,190,0.55)'; ctx.beginPath(); ctx.arc(T.nail.x - 1.5, T.nail.y + 0.5, 1.8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.fillStyle = '#2a2420'; ctx.beginPath(); ctx.arc(nx, T.nail.y + 2, 5, 0, Math.PI * 2); ctx.fill(); // the nail head over the chain loop
+  ctx.fillStyle = 'rgba(220,210,190,0.55)'; ctx.beginPath(); ctx.arc(nx - 1.5, T.nail.y + 0.5, 1.8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
 }
 
 /** The master picture and every patch share one transform, so screen shake (and its tiny grow) moves them together. */
@@ -588,18 +590,42 @@ function handBall(ctx: CanvasRenderingContext2D, g: Game, cell: Cell, x: number,
   }
 }
 
+// ---- worlds (src/worlds.ts): the current level's picture, with the next one fetched ahead; the others are freed (8 MB each once decoded)
+let shownWorld = 0; const worldLoads = new Map<number, Promise<void>>();
+/** Fetch level i's picture in the background (no-op when it is there or on its way). */
+export function wantWorld(i: number) {
+  if (i <= 0 || i >= WORLDS.length || img[`world_${i}`] || worldLoads.has(i)) return;
+  worldLoads.set(i, loadPic(WORLDS[i].bg).then((im) => { img[`world_${i}`] = im; }, () => undefined).then(() => { worldLoads.delete(i); }));
+}
+let anim: WorldAnim | null = null; const animData = new Map<number, Promise<Record<string, Perf> | null>>(); const animKeys = (d: Record<string, Perf>) => Object.values(d).map((p) => `worlds/${p.file}`);
+/** Level i's performances: fetched and their first frames decoded. Null when it has none. */
+const wantAnim = (i: number) => { if (!WORLDS[i]?.anim) return Promise.resolve(null); if (!animData.has(i)) animData.set(i, optionalJson<Record<string, Perf>>(`assets/worlds/${WORLDS[i].id}.json`)); return animData.get(i)!.then(async (d) => { if (d) await prepareFrames(animKeys(d)); return d; }); };
+/** The picture to draw now. Until a level's own picture has arrived the last one stays up. */
+function worldTick(g: Game): Pic {
+  const want = Math.min(g.stage, WORLDS.length - 1); wantWorld(want);
+  if (want !== shownWorld && (want === 0 || img[`world_${want}`])) {
+    const left = shownWorld; shownWorld = want; wantWorld(want + 1); anim = null;
+    animData.get(left)?.then((d) => { if (d && shownWorld !== left) releaseFrames(animKeys(d)); });
+    void wantAnim(want).then((d) => { if (d && shownWorld === want) { anim = new WorldAnim(d); (window as any).__anim = anim; } });
+    if (want !== 0) for (const l of Object.values(SCENE_LOOP)) audio.stop(l); // the street's hose and tube hum stay on the street
+    for (let i = 1; i < WORLDS.length; i++) if (i !== want && i !== want + 1 && img[`world_${i}`]) { const im = img[`world_${i}`]; delete img[`world_${i}`]; if ('close' in im) im.close(); }
+  }
+  return shownWorld === 0 ? img.bg : img[`world_${shownWorld}`];
+}
+
 export function draw(ctx: CanvasRenderingContext2D, g: Game) {
   const t = g.time;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // gameplay cues -> scene performances; patch clocks follow the game clock (so pause and hit-stop hold them too)
-  for (const c of g.cues) patches.cue(c);
+  const plate = worldTick(g), street = shownWorld === 0; // the filmed patches belong to the Neighborhood picture
+  if (street) for (const c of g.cues) patches.cue(c); else for (const c of g.cues) anim?.cue(c);
   g.cues.length = 0;
-  patches.update(Math.min(0.1, Math.max(0, g.time - patchAt))); patchAt = g.time;
+  if (street) patches.update(Math.min(0.1, Math.max(0, g.time - patchAt))); else anim?.update(Math.min(0.1, Math.max(0, g.time - patchAt))); patchAt = g.time;
   gooWatchPalette(g);
   tickFrames(ctx); // 0.9g perf: upload newly decoded frame chunks (under the plate), close unused ones
   ctx.save();
   if (g.shake > 0) ctx.translate((Math.random() - 0.5) * g.shake, (Math.random() - 0.5) * g.shake); // shake moves the whole canvas, plate and patches included
-  onPlate(ctx, g, () => { ctx.drawImage(img.bg, 0, 0, W, H); patches.draw(ctx); drawSigns(ctx, g); }); // the picture IS the scene: frame, signs, gauge, chalkboard
+  onPlate(ctx, g, () => { ctx.drawImage(plate, 0, 0, W, H); if (street) patches.draw(ctx); else anim?.draw((file, f, x, y) => drawFrame(ctx, `worlds/${file}`, f, x, y, 1, 1)); drawSigns(ctx, g); }); // the picture IS the scene: frame, signs, gauge, chalkboard
   const lastOne = g.mode === 'timer' ? g.freezeT <= 0 && g.rowClock <= 1 : g.shotsToPush === 1; // 0.9g timer: the last second on the row clock
   const warn = g.state === 'play' && lastOne && g.reserve > 0 ? Math.sin(t * 80) * 2.4 : 0; // last shot / second before a press: row 0 trembles (move only)
 

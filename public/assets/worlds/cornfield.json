@@ -1,0 +1,50 @@
+{
+ "alien": {
+  "file": "cornfield_alien.webp",
+  "x": 2,
+  "y": 548,
+  "w": 248,
+  "h": 258,
+  "frames": 121,
+  "cols": 16,
+  "fw": 248,
+  "fh": 258,
+  "fps": 24
+ },
+ "corn": {
+  "file": "cornfield_corn.webp",
+  "x": 2,
+  "y": 801,
+  "w": 461,
+  "h": 277,
+  "frames": 121,
+  "cols": 8,
+  "fw": 461,
+  "fh": 277,
+  "fps": 24
+ },
+ "cow": {
+  "file": "cornfield_cow.webp",
+  "x": 1396,
+  "y": 583,
+  "w": 234,
+  "h": 254,
+  "frames": 121,
+  "cols": 17,
+  "fw": 234,
+  "fh": 254,
+  "fps": 24
+ },
+ "ufo": {
+  "file": "cornfield_ufo.webp",
+  "x": 1390,
+  "y": 91,
+  "w": 353,
+  "h": 223,
+  "frames": 121,
+  "cols": 11,
+  "fw": 353,
+  "fh": 223,
+  "fps": 24
+ }
+}

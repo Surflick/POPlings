@@ -1,0 +1,50 @@
+{
+ "grill": {
+  "file": "bbq_grill.webp",
+  "x": 45,
+  "y": 352,
+  "w": 166,
+  "h": 463,
+  "frames": 121,
+  "cols": 24,
+  "fw": 166,
+  "fh": 463,
+  "fps": 24
+ },
+ "raccoon": {
+  "file": "bbq_raccoon.webp",
+  "x": 1396,
+  "y": 675,
+  "w": 200,
+  "h": 197,
+  "frames": 114,
+  "cols": 20,
+  "fw": 200,
+  "fh": 197,
+  "fps": 24
+ },
+ "pool": {
+  "file": "bbq_pool.webp",
+  "x": 1595,
+  "y": 500,
+  "w": 317,
+  "h": 282,
+  "frames": 120,
+  "cols": 12,
+  "fw": 317,
+  "fh": 282,
+  "fps": 24
+ },
+ "mower": {
+  "file": "bbq_mower.webp",
+  "x": 1564,
+  "y": 812,
+  "w": 354,
+  "h": 226,
+  "frames": 86,
+  "cols": 11,
+  "fw": 354,
+  "fh": 226,
+  "fps": 24
+ }
+}

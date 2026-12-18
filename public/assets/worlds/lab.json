@@ -1,0 +1,50 @@
+{
+ "jars": {
+  "file": "lab_jars.webp",
+  "x": 2,
+  "y": 166,
+  "w": 225,
+  "h": 139,
+  "frames": 116,
+  "cols": 18,
+  "fw": 225,
+  "fh": 139,
+  "fps": 24
+ },
+ "chicken": {
+  "file": "lab_chicken.webp",
+  "x": 81,
+  "y": 562,
+  "w": 159,
+  "h": 146,
+  "frames": 121,
+  "cols": 25,
+  "fw": 159,
+  "fh": 146,
+  "fps": 24
+ },
+ "arm": {
+  "file": "lab_arm.webp",
+  "x": 1374,
+  "y": 592,
+  "w": 218,
+  "h": 243,
+  "frames": 107,
+  "cols": 18,
+  "fw": 218,
+  "fh": 243,
+  "fps": 24
+ },
+ "lava": {
+  "file": "lab_lava.webp",
+  "x": 1693,
+  "y": 520,
+  "w": 153,
+  "h": 226,
+  "frames": 115,
+  "cols": 26,
+  "fw": 153,
+  "fh": 226,
+  "fps": 24
+ }
+}

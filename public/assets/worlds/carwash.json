@@ -1,0 +1,50 @@
+{
+ "tube": {
+  "file": "carwash_tube.webp",
+  "x": 0,
+  "y": 417,
+  "w": 200,
+  "h": 451,
+  "frames": 120,
+  "cols": 20,
+  "fw": 200,
+  "fh": 451,
+  "fps": 24
+ },
+ "car": {
+  "file": "carwash_car.webp",
+  "x": 70,
+  "y": 717,
+  "w": 370,
+  "h": 243,
+  "frames": 119,
+  "cols": 11,
+  "fw": 370,
+  "fh": 243,
+  "fps": 24
+ },
+ "brush": {
+  "file": "carwash_brush.webp",
+  "x": 1376,
+  "y": 432,
+  "w": 414,
+  "h": 252,
+  "frames": 120,
+  "cols": 9,
+  "fw": 414,
+  "fh": 252,
+  "fps": 24
+ },
+ "cow": {
+  "file": "carwash_cow.webp",
+  "x": 1376,
+  "y": 630,
+  "w": 542,
+  "h": 356,
+  "frames": 121,
+  "cols": 7,
+  "fw": 542,
+  "fh": 356,
+  "fps": 24
+ }
+}

@@ -81,6 +81,17 @@ export const STAGES: StageDef[] = [ // 0.9g tuning (tools/sim.ts, greedy bot at 
   { reserve: 13, colors: 5, stuffed: 0.11, pressEvery: 5, rowSecs: [13, 8.5], newColorAt: 0.4, cham: 0.05 },
   { reserve: 12, colors: 6, stuffed: 0.12, pressEvery: 6, rowSecs: [15, 9], newColorAt: 0.8, cham: 0.05 },
   { reserve: 14, colors: 6, stuffed: 0.124, pressEvery: 6, rowSecs: [12, 7.5], newColorAt: 0.4, cham: 0.05 },
+  // levels 6-15 (worlds.ts): easier and harder ones take turns, the Arcade boss is the longest
+  { reserve: 12, colors: 5, stuffed: 0.12, pressEvery: 5, rowSecs: [13, 8.5], newColorAt: 0.5, cham: 0.06 },
+  { reserve: 13, colors: 6, stuffed: 0.124, pressEvery: 6, rowSecs: [14, 8.5], newColorAt: 0.6, cham: 0.05 },
+  { reserve: 14, colors: 5, stuffed: 0.12, pressEvery: 5, rowSecs: [12.5, 8], newColorAt: 0.4, cham: 0.06 },
+  { reserve: 13, colors: 6, stuffed: 0.124, pressEvery: 6, rowSecs: [13, 8], newColorAt: 0.5, cham: 0.05 },
+  { reserve: 15, colors: 5, stuffed: 0.13, pressEvery: 5, rowSecs: [12, 8], newColorAt: 0.5, cham: 0.06 },
+  { reserve: 14, colors: 6, stuffed: 0.13, pressEvery: 6, rowSecs: [13, 8], newColorAt: 0.5, cham: 0.06 },
+  { reserve: 15, colors: 5, stuffed: 0.13, pressEvery: 5, rowSecs: [12, 7.5], newColorAt: 0.4, cham: 0.06 },
+  { reserve: 14, colors: 6, stuffed: 0.135, pressEvery: 6, rowSecs: [12.5, 7.5], newColorAt: 0.5, cham: 0.06 },
+  { reserve: 15, colors: 6, stuffed: 0.135, pressEvery: 6, rowSecs: [12.5, 7.5], newColorAt: 0.4, cham: 0.06 },
+  { reserve: 18, colors: 6, stuffed: 0.14, pressEvery: 6, rowSecs: [12.5, 7.5], newColorAt: 0.4, cham: 0.06 },
 ];
 /** Clay colour of each ball colour for clay text (NEW COLOUR! is drawn in the new colour). */
 export const COLOR_TEXT = ['#ff8fc8', '#ffe14a', '#4fe0d0', '#c08aff', '#a8f070', '#ffa04a', '#ff5a4a', '#ffffff'];

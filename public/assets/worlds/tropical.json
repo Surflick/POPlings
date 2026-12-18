@@ -1,0 +1,50 @@
+{
+ "float": {
+  "file": "tropical_float.webp",
+  "x": 60,
+  "y": 782,
+  "w": 390,
+  "h": 284,
+  "frames": 121,
+  "cols": 10,
+  "fw": 390,
+  "fh": 284,
+  "fps": 24
+ },
+ "monkey": {
+  "file": "tropical_monkey.webp",
+  "x": 1453,
+  "y": 662,
+  "w": 408,
+  "h": 304,
+  "frames": 116,
+  "cols": 10,
+  "fw": 408,
+  "fh": 304,
+  "fps": 24
+ },
+ "parrot": {
+  "file": "tropical_parrot.webp",
+  "x": 1650,
+  "y": 472,
+  "w": 267,
+  "h": 188,
+  "frames": 119,
+  "cols": 15,
+  "fw": 267,
+  "fh": 188,
+  "fps": 24
+ },
+ "volcano": {
+  "file": "tropical_volcano.webp",
+  "x": 1494,
+  "y": 133,
+  "w": 424,
+  "h": 286,
+  "frames": 102,
+  "cols": 9,
+  "fw": 424,
+  "fh": 286,
+  "fps": 24
+ }
+}

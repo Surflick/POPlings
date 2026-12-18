@@ -1,0 +1,50 @@
+{
+ "gull": {
+  "file": "boardwalk_gull.webp",
+  "x": 15,
+  "y": 173,
+  "w": 235,
+  "h": 203,
+  "frames": 101,
+  "cols": 17,
+  "fw": 235,
+  "fh": 203,
+  "fps": 24
+ },
+ "muscle": {
+  "file": "boardwalk_muscle.webp",
+  "x": 30,
+  "y": 577,
+  "w": 170,
+  "h": 193,
+  "frames": 112,
+  "cols": 24,
+  "fw": 170,
+  "fh": 193,
+  "fps": 24
+ },
+ "tourist": {
+  "file": "boardwalk_tourist.webp",
+  "x": 1374,
+  "y": 575,
+  "w": 278,
+  "h": 299,
+  "frames": 114,
+  "cols": 14,
+  "fw": 278,
+  "fh": 299,
+  "fps": 24
+ },
+ "taffy": {
+  "file": "boardwalk_taffy.webp",
+  "x": 1654,
+  "y": 614,
+  "w": 264,
+  "h": 344,
+  "frames": 101,
+  "cols": 15,
+  "fw": 264,
+  "fh": 344,
+  "fps": 24
+ }
+}

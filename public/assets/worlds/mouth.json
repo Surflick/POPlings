@@ -1,0 +1,50 @@
+{
+ "booger": {
+  "file": "mouth_booger.webp",
+  "x": 2,
+  "y": 472,
+  "w": 232,
+  "h": 288,
+  "frames": 73,
+  "cols": 17,
+  "fw": 232,
+  "fh": 288,
+  "fps": 24
+ },
+ "dentist": {
+  "file": "mouth_dentist.webp",
+  "x": 1480,
+  "y": 299,
+  "w": 365,
+  "h": 315,
+  "frames": 118,
+  "cols": 11,
+  "fw": 365,
+  "fh": 315,
+  "fps": 24
+ },
+ "worm": {
+  "file": "mouth_worm.webp",
+  "x": 1560,
+  "y": 768,
+  "w": 140,
+  "h": 153,
+  "frames": 111,
+  "cols": 29,
+  "fw": 140,
+  "fh": 153,
+  "fps": 24
+ },
+ "shoe": {
+  "file": "mouth_shoe.webp",
+  "x": 286,
+  "y": 898,
+  "w": 222,
+  "h": 158,
+  "frames": 82,
+  "cols": 18,
+  "fw": 222,
+  "fh": 158,
+  "fps": 24
+ }
+}

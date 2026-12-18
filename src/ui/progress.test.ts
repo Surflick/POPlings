@@ -93,4 +93,8 @@ describe('menu state of the game (Game.toMenu)', () => {
   it('every stage scores on its own', () => {
     const g = new Game(); g.load(0, 3); g.score = 999; g.load(1, 3); expect(g.score).toBe(0);
   });
+  it('a save from the 5-level game that beat level 5 opens level 6', () => {
+    const st = mem(); st.setItem(PROGRESS_KEY, JSON.stringify({ unlocked: 4, best: [1, 1, 1, 1, 30000], stars: [1, 1, 1, 1, 2] }));
+    const p = loadProgress(st, N); expect(p.unlocked).toBe(5); expect(p.best[4]).toBe(30000); expect(p.best[5]).toBe(0);
+  });
 });

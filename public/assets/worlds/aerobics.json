@@ -1,0 +1,50 @@
+{
+ "coach": {
+  "file": "aerobics_coach.webp",
+  "x": 31,
+  "y": 534,
+  "w": 252,
+  "h": 353,
+  "frames": 119,
+  "cols": 16,
+  "fw": 252,
+  "fh": 353,
+  "fps": 24
+ },
+ "radio": {
+  "file": "aerobics_radio.webp",
+  "x": 30,
+  "y": 869,
+  "w": 320,
+  "h": 209,
+  "frames": 97,
+  "cols": 12,
+  "fw": 320,
+  "fh": 209,
+  "fps": 24
+ },
+ "men": {
+  "file": "aerobics_men.webp",
+  "x": 1484,
+  "y": 694,
+  "w": 416,
+  "h": 303,
+  "frames": 121,
+  "cols": 9,
+  "fw": 416,
+  "fh": 303,
+  "fps": 24
+ },
+ "boombox": {
+  "file": "aerobics_boombox.webp",
+  "x": 1597,
+  "y": 492,
+  "w": 321,
+  "h": 232,
+  "frames": 120,
+  "cols": 12,
+  "fw": 321,
+  "fh": 232,
+  "fps": 24
+ }
+}

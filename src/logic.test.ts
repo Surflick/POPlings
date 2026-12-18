@@ -176,8 +176,8 @@ describe('colours', () => {
     expect(NUM_COLORS).toBe(8); expect(COLOR_NAMES).toHaveLength(8); expect(RAINBOW).toBe(NUM_COLORS);
     expect(COLOR_NAMES.slice(5)).toEqual(['orange', 'red', 'white']);
   });
-  it('stage colours: 4, 5, 5, 6, 6, picked from the 8 at random, never RAINBOW', () => {
-    expect(STAGES.map((d) => d.colors)).toEqual([4, 5, 5, 6, 6]);
+  it('stage colours: 4 to 6, picked from the 8 at random, never RAINBOW', () => {
+    expect(STAGES.map((d) => d.colors)).toEqual([4, 5, 5, 6, 6, 5, 6, 5, 6, 5, 6, 5, 6, 6, 6]);
     const seen = new Set<string>();
     STAGES.forEach((def, i) => {
       for (let k = 0; k < 12; k++) {

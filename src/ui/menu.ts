@@ -4,14 +4,15 @@
 // panels hang on chains and swing in, plates are bolted onto the chalkboard at a slight tilt, sliders are rows of clay beads.
 import { Game, STAGES, W, H } from '../game';
 import { LAYOUT } from '../layout';
+import { WORLDS } from '../worlds';
 import { audio } from '../audio';
-import { text, textWidth, getImg, loadPic, softShadow, PAUSE_BTN, type Pic } from '../render';
+import { text, textWidth, getImg, loadPic, wantWorld, softShadow, PAUSE_BTN, type Pic } from '../render';
 import * as P from './progress';
 import { powerCaption } from '../powerfx';
 import { ITEM_POWER, POWER_TEXT } from '../logic';
 
 type Screen = 'title' | 'levels' | 'settings' | 'none' | 'pause' | 'clear' | 'fail';
-interface Btn { id: string; x: number; y: number; w: number; h: number; label: string; size?: number; plate?: number; tilt?: number; dim?: boolean }
+interface Btn { id: string; x: number; y: number; w: number; h: number; label: string; size?: number; plate?: number; tilt?: number; dim?: boolean; /** not a button: no hover */ still?: boolean }
 interface Anim { hover: number; press: number; wob: number }
 
 const N = STAGES.length;
@@ -73,7 +74,10 @@ export class Menu {
 
   constructor(private g: Game, store: P.Store | null = (() => { try { return localStorage; } catch { return null; } })()) {
     this.store = store;
-    this.progress = P.loadProgress(store, N); this.settings = P.loadSettings(store);
+    this.progress = P.loadProgress(store, N);
+    try { if (new URLSearchParams(location.search).has('all')) this.progress.unlocked = N - 1; } catch { /* no page (tests) */ } // ?all = every level open, for showing the game around
+    wantWorld(P.continueStage(this.progress));
+    this.settings = P.loadSettings(store);
     this.applyAudio();
     g.toMenu();
   }
@@ -85,7 +89,10 @@ export class Menu {
   startStage(i: number) {
     this.g.load(Math.max(0, Math.min(N - 1, i))); this.open('none'); this.recorded = false; this.endT = -1; this.result = null;
     if (!this.settings.tutorialDone) this.startTutorial();
+    this.intro = this.tut ? 9 : 0;
   }
+  /** Seconds since the level started: its name drops in over the lower board for a moment. */
+  private intro = 9;
   startTutorial() { this.tut = { step: 0, t: 0 }; }
   private endTutorial() { this.tut = null; this.settings.tutorialDone = true; this.saveSettings(); }
   pause() { if (this.g.state !== 'play' || this.screen !== 'none') return; if (this.tut) this.endTutorial(); this.g.state = 'paused'; audio.play('pause', { pitchJitter: 0 }); this.open('pause'); }
@@ -95,7 +102,7 @@ export class Menu {
   get modal() { return this.screen !== 'none'; }
 
   update(dt: number) {
-    this.t += dt; this.openT += dt;
+    this.t += dt; this.openT += dt; if (this.screen === 'none') this.intro += dt;
     if (this.tut) this.tut.t += dt;
     for (const a of this.anim.values()) { a.press = Math.max(0, a.press - dt); a.wob *= Math.exp(-dt * 5); }
     if (this.screen === 'clear' && this.result && this.starSnd < this.result.stars && this.openT > 0.45 + this.starSnd * 0.32) audio.play('combo_up', { pitchJitter: 0, rate: [1, 1.12, 1.26][this.starSnd++] }); // one clunk per star as it lands
@@ -152,7 +159,7 @@ export class Menu {
     return [];
   }
   /** The level picker's bottle caps, in a loop over the chalkboard (stage order). */
-  private caps() { return [[735, 300], [959, 410], [1183, 300], [1140, 548], [778, 548]].slice(0, N).map(([x, y], i) => ({ i, x, y, r: 76 })); }
+  private caps() { return Array.from({ length: N }, (_, i) => { const row = Math.floor(i / 5), k = i % 5; return { i, x: 697 + 131 * (row % 2 ? 4 - k : k), y: 285 + 158 * row + (k % 2 ? 14 : 0), r: 50 }; }); } // three rows of five, snaking
   private sliders() { return [{ id: 'sfx' as const, label: 'SOUND FX', y: 345 }, { id: 'music' as const, label: 'MUSIC', y: 450 }].map((s) => ({ ...s, x0: 790, x1: 1128 })); }
   private skipBtn(): Btn | null {
     if (!this.tut) return null;
@@ -247,12 +254,16 @@ export class Menu {
     else if (s === 'levels') this.drawLevels(ctx);
     else if (s !== 'none') this.drawPanel(ctx);
     if (this.tut && s === 'none') this.drawTutorial(ctx);
+    if (s === 'none' && !this.tut && this.intro < 2.6 && this.g.state === 'play') { // the level's name swings in on a plate, holds, drops away
+      const i = this.intro, y = 620 - 900 * Math.exp(-7 * i) * Math.cos(8 * i) + 700 * clamp01((i - 2.1) / 0.5) ** 2, w = WORLDS[this.g.stage];
+      this.plate(ctx, { id: 'intro', x: 959, y, w: 640, h: 112, label: `${this.g.stage + 1}. ${w.name}`, size: 40, plate: 0, tilt: -0.015, still: true });
+    }
     ctx.restore();
   }
 
   /** A cream tin plate with clay letters, bolted on at a tilt; hover = brighter, a little bigger, wobbles; press = squash. */
   private plate(ctx: CanvasRenderingContext2D, b: Btn) {
-    const a = this.an(b.id), over = !b.dim && this.hit(b, this.mx, this.my) && (this.settled || b.id === 'skip');
+    const a = this.an(b.id), over = !b.dim && !b.still && this.hit(b, this.mx, this.my) && (this.settled || b.id === 'skip');
     if (over && a.hover < 0.5) a.wob = Math.max(a.wob, 0.6);
     a.hover += ((over ? 1 : 0) - a.hover) * 0.25;
     const pk = a.press > 0 ? Math.sin((a.press / 0.14) * Math.PI) : 0, sc = 1 + 0.05 * a.hover;
@@ -290,8 +301,9 @@ export class Menu {
     // a dotted chalk trail from cap to cap (chalk on the chalkboard)
     ctx.save(); ctx.strokeStyle = 'rgba(236,232,220,0.5)'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.setLineDash([1, 20]);
     ctx.beginPath(); caps.forEach((c, i) => { if (!i) ctx.moveTo(c.x, c.y); else { const p = caps[i - 1]; ctx.quadraticCurveTo((p.x + c.x) / 2 + (i % 2 ? 0 : 30), (p.y + c.y) / 2 + 40, c.x, c.y); } }); ctx.stroke(); ctx.restore();
-    // header plate
-    this.plate(ctx, { id: 'hdr', x: 959, y: 150, w: 600, h: 104, label: 'THE NEIGHBORHOOD', size: 44, plate: 0, tilt: -0.012 });
+    // header plate: the level under the mouse
+    const hov = caps.find((c) => (c.x - this.mx) ** 2 + (c.y - this.my) ** 2 < c.r ** 2);
+    this.plate(ctx, { id: 'hdr', x: 959, y: 150, w: 660, h: 104, label: hov ? `${hov.i + 1}. ${WORLDS[hov.i].name}` : 'PICK YOUR POISON', size: hov ? 34 : 44, plate: 0, tilt: -0.012, still: true });
     const capImg = ['cap_red', 'cap_cream', 'cap_blue'];
     for (const c of caps) {
       const open = P.isUnlocked(this.progress, c.i), a = this.an(`cap${c.i}`), over = (c.x - this.mx) ** 2 + (c.y - this.my) ** 2 < c.r ** 2;
@@ -305,13 +317,13 @@ export class Menu {
       if (im) ctx.drawImage(im, -d / 2, -d / 2, d, d);
       ctx.filter = 'none';
       const cream = c.i % 3 === 1;
-      text(ctx, String(c.i + 1), 0, 2, 74 * (1 + 0.07 * a.hover), open ? (cream ? '#3a2c24' : '#fff6e0') : '#9a9288', cream ? '#c9b994' : '#20140f', 'center', open && !cream ? 0.05 : 0);
+      text(ctx, String(c.i + 1), 0, 2, (c.i > 8 ? 42 : 50) * (1 + 0.07 * a.hover), open ? (cream ? '#3a2c24' : '#fff6e0') : '#9a9288', cream ? '#c9b994' : '#20140f', 'center', open && !cream ? 0.05 : 0);
       ctx.restore();
-      if (!open) { const pl = ui.padlock; if (pl) { ctx.save(); ctx.translate(c.x + 50, c.y + 46); ctx.rotate(0.14 + Math.sin(this.t * 22) * 0.08 * a.wob); ctx.drawImage(pl, -32, -47, 64, 94); ctx.restore(); } continue; }
+      if (!open) { const pl = ui.padlock; if (pl) { ctx.save(); ctx.translate(c.x + 32, c.y + 28); ctx.rotate(0.14 + Math.sin(this.t * 22) * 0.08 * a.wob); ctx.drawImage(pl, -22, -32, 44, 64); ctx.restore(); } continue; }
       const got = this.progress.stars[c.i];
-      if (!got) { text(ctx, 'NEW!', c.x, c.y + c.r + 26, 32, '#ffe14a', '#140c10', 'center', 0.08); continue; }
-      for (let k = 0; k < 3; k++) { const si = ui[k < got ? (k === 1 ? 'star2' : 'star') : 'star_grey']; if (si) ctx.drawImage(si, c.x - 66 + k * 44, c.y + c.r + 2 + (k === 1 ? 6 : 0), 44, 42); }
-      text(ctx, `BEST ${this.progress.best[c.i].toLocaleString('en-US')}`, c.x, c.y + c.r + 70, 24, '#f4ead2', '#140c10', 'center', 0.08);
+      if (!got) { text(ctx, 'NEW!', c.x, c.y + c.r + 18, 26, '#ffe14a', '#140c10', 'center', 0.08); continue; }
+      for (let k = 0; k < 3; k++) { const si = ui[k < got ? (k === 1 ? 'star2' : 'star') : 'star_grey']; if (si) ctx.drawImage(si, c.x - 45 + k * 30, c.y + c.r + (k === 1 ? 4 : 0), 30, 29); }
+      if (over) text(ctx, `BEST ${this.progress.best[c.i].toLocaleString('en-US')}`, 1040, 775, 36, '#f4ead2', '#140c10', 'center', 0.08);
     }
     for (const b of this.buttons()) this.plate(ctx, b);
   }

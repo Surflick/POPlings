@@ -1,0 +1,50 @@
+{
+ "chomper": {
+  "file": "arcade_chomper.webp",
+  "x": 41,
+  "y": 627,
+  "w": 229,
+  "h": 283,
+  "frames": 119,
+  "cols": 17,
+  "fw": 229,
+  "fh": 283,
+  "fps": 24
+ },
+ "claw": {
+  "file": "arcade_claw.webp",
+  "x": 1432,
+  "y": 349,
+  "w": 262,
+  "h": 247,
+  "frames": 117,
+  "cols": 15,
+  "fw": 262,
+  "fh": 247,
+  "fps": 24
+ },
+ "teller": {
+  "file": "arcade_teller.webp",
+  "x": 1640,
+  "y": 381,
+  "w": 230,
+  "h": 199,
+  "frames": 115,
+  "cols": 17,
+  "fw": 230,
+  "fh": 199,
+  "fps": 24
+ },
+ "tickets": {
+  "file": "arcade_tickets.webp",
+  "x": 1415,
+  "y": 602,
+  "w": 290,
+  "h": 305,
+  "frames": 89,
+  "cols": 14,
+  "fw": 290,
+  "fh": 305,
+  "fps": 24
+ }
+}

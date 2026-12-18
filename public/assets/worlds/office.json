@@ -1,0 +1,50 @@
+{
+ "coffee": {
+  "file": "office_coffee.webp",
+  "x": 20,
+  "y": 584,
+  "w": 156,
+  "h": 190,
+  "frames": 117,
+  "cols": 26,
+  "fw": 156,
+  "fh": 190,
+  "fps": 24
+ },
+ "printer": {
+  "file": "office_printer.webp",
+  "x": 103,
+  "y": 800,
+  "w": 325,
+  "h": 250,
+  "frames": 99,
+  "cols": 12,
+  "fw": 325,
+  "fh": 250,
+  "fps": 24
+ },
+ "worker": {
+  "file": "office_worker.webp",
+  "x": 1494,
+  "y": 593,
+  "w": 247,
+  "h": 324,
+  "frames": 112,
+  "cols": 16,
+  "fw": 247,
+  "fh": 324,
+  "fps": 24
+ },
+ "fish": {
+  "file": "office_fish.webp",
+  "x": 1407,
+  "y": 545,
+  "w": 84,
+  "h": 109,
+  "frames": 120,
+  "cols": 48,
+  "fw": 84,
+  "fh": 109,
+  "fps": 24
+ }
+}

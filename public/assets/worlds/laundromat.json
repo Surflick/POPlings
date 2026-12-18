@@ -1,0 +1,50 @@
+{
+ "eye": {
+  "file": "laundromat_eye.webp",
+  "x": 116,
+  "y": 705,
+  "w": 134,
+  "h": 285,
+  "frames": 116,
+  "cols": 30,
+  "fw": 134,
+  "fh": 285,
+  "fps": 24
+ },
+ "lint": {
+  "file": "laundromat_lint.webp",
+  "x": 1412,
+  "y": 722,
+  "w": 273,
+  "h": 314,
+  "frames": 113,
+  "cols": 15,
+  "fw": 273,
+  "fh": 314,
+  "fps": 24
+ },
+ "sock": {
+  "file": "laundromat_sock.webp",
+  "x": 1660,
+  "y": 702,
+  "w": 258,
+  "h": 258,
+  "frames": 92,
+  "cols": 15,
+  "fw": 258,
+  "fh": 258,
+  "fps": 24
+ },
+ "neon": {
+  "file": "laundromat_neon.webp",
+  "x": 1370,
+  "y": 106,
+  "w": 228,
+  "h": 228,
+  "frames": 99,
+  "cols": 17,
+  "fw": 228,
+  "fh": 228,
+  "fps": 24
+ }
+}

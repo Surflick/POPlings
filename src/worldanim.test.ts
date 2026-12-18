@@ -16,6 +16,17 @@ describe('world performances', () => {
     const a = new WorldAnim({ a: P('a'), b: P('b') }, rnd()); a.cue('stageClear'); expect(a.playing.size).toBe(2); a.cue('nothing'); a.cue('stageClear'); expect(a.playing.size).toBe(2);
     for (let i = 0; i < 400; i++) { a.update(1 / 60); a.draw((_f, f) => { expect(f).toBeGreaterThanOrEqual(0); expect(f).toBeLessThan(100); }); }
   });
+  it('acts with cues play only on those cues, one take of a group at a time, never the same take twice running', () => {
+    const g = (f: string) => ({ ...P(f), on: ['pop5', 'stageClear'], group: 'grill' });
+    const a = new WorldAnim({ a: P('a'), b: P('b'), g1: g('g1'), g2: g('g2') }, rnd()); const seen: string[] = [];
+    for (let i = 0; i < 60 * 120; i++) { a.update(1 / 60); expect(a.playing.has('g1') || a.playing.has('g2')).toBe(false); }
+    for (let k = 0; k < 6; k++) {
+      a.cue('pop5'); a.cue('pop5'); const on = ['g1', 'g2'].filter((x) => a.playing.has(x)); expect(on).toHaveLength(1); seen.push(on[0]);
+      for (let i = 0; i < 300; i++) a.update(1 / 60);
+    }
+    expect(seen.some((s, i) => i > 0 && s === seen[i - 1])).toBe(false);
+    a.cue('stageClear'); expect(a.playing.has('a') && a.playing.has('b')).toBe(true); expect(['g1', 'g2'].filter((x) => a.playing.has(x))).toHaveLength(1);
+  });
   it('every world marked as animated has its file, packed atlases, and acts that do not overlap the board', () => {
     const pack = JSON.parse(readFileSync('public/assets/pack/pack.json', 'utf8'));
     for (const w of WORLDS.filter((x) => x.anim)) {

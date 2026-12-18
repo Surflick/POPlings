@@ -1,16 +1,4 @@
 {
- "grill": {
-  "file": "bbq_grill.webp",
-  "x": 45,
-  "y": 352,
-  "w": 166,
-  "h": 463,
-  "frames": 121,
-  "cols": 24,
-  "fw": 166,
-  "fh": 463,
-  "fps": 24
- },
  "raccoon": {
   "file": "bbq_raccoon.webp",
   "x": 1396,
@@ -46,5 +34,85 @@
   "fw": 354,
   "fh": 226,
   "fps": 24
+ },
+ "grill1": {
+  "file": "bbqgrill_grill1.webp",
+  "x": 0,
+  "y": 247,
+  "w": 330,
+  "h": 523,
+  "frames": 121,
+  "cols": 12,
+  "fw": 330,
+  "fh": 523,
+  "fps": 24,
+  "on": [
+   "pop5",
+   "drop4",
+   "mult3",
+   "frenzyOn",
+   "stageClear"
+  ],
+  "group": "grill"
+ },
+ "grill2": {
+  "file": "bbqgrill_grill2.webp",
+  "x": 0,
+  "y": 233,
+  "w": 330,
+  "h": 537,
+  "frames": 121,
+  "cols": 12,
+  "fw": 330,
+  "fh": 537,
+  "fps": 24,
+  "on": [
+   "pop5",
+   "drop4",
+   "mult3",
+   "frenzyOn",
+   "stageClear"
+  ],
+  "group": "grill"
+ },
+ "grill3": {
+  "file": "bbqgrill_grill3.webp",
+  "x": 17,
+  "y": 246,
+  "w": 313,
+  "h": 524,
+  "frames": 121,
+  "cols": 13,
+  "fw": 313,
+  "fh": 524,
+  "fps": 24,
+  "on": [
+   "pop5",
+   "drop4",
+   "mult3",
+   "frenzyOn",
+   "stageClear"
+  ],
+  "group": "grill"
+ },
+ "grill4": {
+  "file": "bbqgrill_grill4.webp",
+  "x": 6,
+  "y": 232,
+  "w": 324,
+  "h": 538,
+  "frames": 121,
+  "cols": 12,
+  "fw": 324,
+  "fh": 538,
+  "fps": 24,
+  "on": [
+   "pop5",
+   "drop4",
+   "mult3",
+   "frenzyOn",
+   "stageClear"
+  ],
+  "group": "grill"
  }
 }
